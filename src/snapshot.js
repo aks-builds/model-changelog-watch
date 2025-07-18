@@ -1,0 +1,24 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+export function mergeSpecs(specsDir) {
+  const files = fs.readdirSync(specsDir).filter((f) => f.endsWith('.json'));
+  const models = {};
+  for (const file of files) {
+    const spec = JSON.parse(fs.readFileSync(path.join(specsDir, file), 'utf8'));
+    for (const model of spec.models) {
+      const key = `${spec.provider}/${model.id}`;
+      const { id, ...rest } = model;
+      models[key] = rest;
+    }
+  }
+  return { generated_at: new Date().toISOString(), models };
+}
+
+export function writeSnapshot(outDir, snapshot) {
+  fs.mkdirSync(outDir, { recursive: true });
+  const stamp = new Date().toISOString().slice(0, 10);
+  const file = path.join(outDir, `snapshot-${stamp}.json`);
+  fs.writeFileSync(file, JSON.stringify(snapshot, null, 2) + '\n');
+  return file;
+}
