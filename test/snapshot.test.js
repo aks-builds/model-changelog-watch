@@ -1,0 +1,20 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { mergeSpecs } from '../src/snapshot.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const specsV1 = path.join(__dirname, 'fixtures', 'specs-v1');
+
+test('mergeSpecs merges provider files into a flat model map', () => {
+  const snap = mergeSpecs(specsV1);
+  assert.ok(snap.models['openai/gpt-4o']);
+  assert.ok(snap.models['anthropic/claude-3-5-sonnet']);
+  assert.equal(snap.models['openai/gpt-4o'].context_length, 128000);
+});
+
+test('mergeSpecs strips the id field from stored model data', () => {
+  const snap = mergeSpecs(specsV1);
+  assert.equal(snap.models['openai/gpt-4o'].id, undefined);
+});
