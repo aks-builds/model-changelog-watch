@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mergeSpecs } from '../src/snapshot.js';
@@ -21,6 +22,6 @@ test('mergeSpecs strips the id field from stored model data', () => {
 
 test('mergeSpecs throws a clear error on an empty specs directory', () => {
   const emptyDir = path.join(__dirname, 'fixtures', 'empty-specs');
-  fs_mkdirSync(emptyDir);
+  fs.mkdirSync(emptyDir, { recursive: true });
   assert.throws(() => mergeSpecs(emptyDir), /No spec files/);
 });
