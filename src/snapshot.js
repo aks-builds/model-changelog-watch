@@ -3,6 +3,9 @@ import path from 'node:path';
 
 export function mergeSpecs(specsDir) {
   const files = fs.readdirSync(specsDir).filter((f) => f.endsWith('.json'));
+  if (files.length === 0) {
+    throw new Error(`No spec files (*.json) found in ${specsDir}`);
+  }
   const models = {};
   for (const file of files) {
     const spec = JSON.parse(fs.readFileSync(path.join(specsDir, file), 'utf8'));

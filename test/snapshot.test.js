@@ -18,3 +18,9 @@ test('mergeSpecs strips the id field from stored model data', () => {
   const snap = mergeSpecs(specsV1);
   assert.equal(snap.models['openai/gpt-4o'].id, undefined);
 });
+
+test('mergeSpecs throws a clear error on an empty specs directory', () => {
+  const emptyDir = path.join(__dirname, 'fixtures', 'empty-specs');
+  fs_mkdirSync(emptyDir);
+  assert.throws(() => mergeSpecs(emptyDir), /No spec files/);
+});
