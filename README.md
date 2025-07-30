@@ -20,3 +20,10 @@ changed and where.
 ## Status
 
 Early development.
+
+## Usage
+
+```
+mcw snapshot --specs ./specs --out ./snapshots
+mcw diff ./snapshots/snapshot-2025-07-01.json ./snapshots/snapshot-2025-08-01.json
+```
