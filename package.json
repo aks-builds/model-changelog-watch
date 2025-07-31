@@ -4,5 +4,7 @@
   "description": "Diff LLM provider model specs over time and flag silent capability drift.",
   "type": "module",
   "license": "MIT",
-  "private": true
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/" }
 }
