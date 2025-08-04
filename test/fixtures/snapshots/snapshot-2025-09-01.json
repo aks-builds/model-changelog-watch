@@ -1,0 +1,23 @@
+{
+  "generated_at": "2025-09-01T09:00:00.000Z",
+  "models": {
+    "anthropic/claude-3-5-sonnet": {
+      "context_length": 200000,
+      "modalities": ["text", "image"],
+      "supported_features": [],
+      "rate_limits": { "rpm": 300, "tpm": 100000 }
+    },
+    "openai/gpt-4o": {
+      "context_length": 256000,
+      "modalities": ["text", "image", "audio"],
+      "supported_features": ["function_calling", "json_mode"],
+      "rate_limits": { "rpm": 500, "tpm": 150000 }
+    },
+    "openai/gpt-5": {
+      "context_length": 400000,
+      "modalities": ["text", "image", "audio"],
+      "supported_features": ["function_calling", "json_mode", "vision"],
+      "rate_limits": { "rpm": 200, "tpm": 100000 }
+    }
+  }
+}
