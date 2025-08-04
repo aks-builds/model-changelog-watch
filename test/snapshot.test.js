@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mergeSpecs } from '../src/snapshot.js';
+import { mergeSpecs, listSnapshots } from '../src/snapshot.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const specsV1 = path.join(__dirname, 'fixtures', 'specs-v1');
@@ -30,4 +30,12 @@ test('mergeSpecs handles a model missing optional fields like rate_limits', () =
   const snap = mergeSpecs(specsV1);
   assert.equal(snap.models['anthropic/claude-3-haiku'].rate_limits, undefined);
   assert.equal(Object.keys(snap.models).length, 3);
+});
+
+test('listSnapshots returns snapshot files sorted chronologically', () => {
+  const dir = path.join(__dirname, 'fixtures', 'snapshots');
+  const files = listSnapshots(dir);
+  assert.equal(files.length, 2);
+  assert.ok(files[0].endsWith('snapshot-2025-08-01.json'));
+  assert.ok(files[1].endsWith('snapshot-2025-09-01.json'));
 });

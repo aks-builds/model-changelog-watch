@@ -25,3 +25,11 @@ export function writeSnapshot(outDir, snapshot) {
   fs.writeFileSync(file, JSON.stringify(snapshot, null, 2) + '\n');
   return file;
 }
+
+export function listSnapshots(dir) {
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.startsWith('snapshot-') && f.endsWith('.json'))
+    .sort()
+    .map((f) => path.join(dir, f));
+}
