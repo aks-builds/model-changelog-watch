@@ -1,0 +1,15 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildChangelog } from '../src/changelog.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const snapshotsDir = path.join(__dirname, 'fixtures', 'snapshots');
+
+test('buildChangelog flags added models and modified fields between snapshots', () => {
+  const md = buildChangelog(snapshotsDir);
+  assert.match(md, /Model Changelog/);
+  assert.match(md, /openai\/gpt-5/);
+  assert.match(md, /context_length/);
+});
