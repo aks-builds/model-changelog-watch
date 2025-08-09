@@ -1,12 +1,15 @@
 import fs from 'node:fs';
-import { mergeSpecs, writeSnapshot } from './snapshot.js';
+import { mergeSpecs, writeSnapshot, listSnapshots } from './snapshot.js';
 import { compareSnapshots } from './compare.js';
+import { buildChangelog } from './changelog.js';
 
 const HELP = `mcw - model-changelog-watch
 
 Usage:
   mcw snapshot --specs <dir> [--out <dir>]
   mcw diff <old.json> <new.json>
+  mcw changelog <snapshotsDir>
+  mcw list <snapshotsDir>
   mcw --help
 `;
 
@@ -43,6 +46,17 @@ export function main(argv) {
     const changes = compareSnapshots(oldSnap, newSnap);
     for (const c of changes) console.log(`${c.type} ${c.model}${c.field ? ' ' + c.field : ''}`);
     if (!changes.length) console.log('No changes detected.');
+    return 0;
+  }
+  if (command === 'changelog') {
+    const md = buildChangelog(positional[0]);
+    console.log(md);
+    return 0;
+  }
+  if (command === 'list') {
+    const files = listSnapshots(positional[0]);
+    for (const f of files) console.log(f);
+    console.log(`${files.length} snapshot(s)`);
     return 0;
   }
   console.error(`Unknown command: ${command}`);
