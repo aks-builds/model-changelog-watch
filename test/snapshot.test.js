@@ -29,7 +29,7 @@ test('mergeSpecs throws a clear error on an empty specs directory', () => {
 test('mergeSpecs handles a model missing optional fields like rate_limits', () => {
   const snap = mergeSpecs(specsV1);
   assert.equal(snap.models['anthropic/claude-3-haiku'].rate_limits, undefined);
-  assert.equal(Object.keys(snap.models).length, 3);
+  assert.equal(Object.keys(snap.models).length, 4);
 });
 
 test('listSnapshots returns snapshot files sorted chronologically', () => {
