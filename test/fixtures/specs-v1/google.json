@@ -1,0 +1,12 @@
+{
+  "provider": "google",
+  "models": [
+    {
+      "id": "gemini-1.5-pro",
+      "context_length": 1000000,
+      "modalities": ["text", "image", "video"],
+      "supported_features": ["function_calling"],
+      "rate_limits": { "rpm": 300, "tpm": 200000 }
+    }
+  ]
+}
