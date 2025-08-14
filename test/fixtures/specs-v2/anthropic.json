@@ -1,0 +1,18 @@
+{
+  "provider": "anthropic",
+  "models": [
+    {
+      "id": "claude-3-5-sonnet",
+      "context_length": 200000,
+      "modalities": ["text", "image"],
+      "supported_features": [],
+      "rate_limits": { "rpm": 300, "tpm": 100000 }
+    },
+    {
+      "id": "claude-3-haiku",
+      "context_length": 200000,
+      "modalities": ["text"],
+      "supported_features": []
+    }
+  ]
+}
