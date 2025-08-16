@@ -1,6 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { compareSnapshots } from '../src/compare.js';
+import { mergeSpecs } from '../src/snapshot.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const specsV1 = path.join(__dirname, 'fixtures', 'specs-v1');
+const specsV2 = path.join(__dirname, 'fixtures', 'specs-v2');
 
 test('detects added and removed models', () => {
   const oldSnap = { models: { 'openai/gpt-4o': { context_length: 128000 } } };
@@ -15,4 +22,12 @@ test('detects field-level modifications', () => {
   const newSnap = { models: { 'openai/gpt-4o': { context_length: 256000 } } };
   const changes = compareSnapshots(oldSnap, newSnap);
   assert.deepEqual(changes[0], { type: 'modified', model: 'openai/gpt-4o', field: 'context_length', from: 128000, to: 256000 });
+});
+
+test('compareSnapshots reflects real changes between specs-v1 and specs-v2 fixtures', () => {
+  const oldSnap = mergeSpecs(specsV1);
+  const newSnap = mergeSpecs(specsV2);
+  const changes = compareSnapshots(oldSnap, newSnap);
+  assert.ok(changes.some((c) => c.type === 'added' && c.model === 'openai/gpt-5'));
+  assert.ok(changes.some((c) => c.model === 'openai/gpt-4o' && c.field === 'context_length'));
 });
