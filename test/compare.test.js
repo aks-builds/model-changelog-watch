@@ -31,3 +31,10 @@ test('compareSnapshots reflects real changes between specs-v1 and specs-v2 fixtu
   assert.ok(changes.some((c) => c.type === 'added' && c.model === 'openai/gpt-5'));
   assert.ok(changes.some((c) => c.model === 'openai/gpt-4o' && c.field === 'context_length'));
 });
+
+test('detects fields newly introduced in the new snapshot only', () => {
+  const oldSnap = { models: { 'openai/gpt-4o': { context_length: 128000 } } };
+  const newSnap = { models: { 'openai/gpt-4o': { context_length: 128000, deprecated: true } } };
+  const changes = compareSnapshots(oldSnap, newSnap);
+  assert.ok(changes.some((c) => c.field === 'deprecated' && c.to === true));
+});
