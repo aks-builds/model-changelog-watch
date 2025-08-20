@@ -27,3 +27,10 @@ Early development.
 mcw snapshot --specs ./specs --out ./snapshots
 mcw diff ./snapshots/snapshot-2025-07-01.json ./snapshots/snapshot-2025-08-01.json
 ```
+
+## Changelog output
+
+`mcw changelog <snapshotsDir>` walks every pair of consecutive snapshots in a
+directory and prints (or writes) a markdown changelog with one section per
+transition, flagging added models, removed models, and any field-level
+changes in between.
