@@ -39,3 +39,9 @@ test('listSnapshots returns snapshot files sorted chronologically', () => {
   assert.ok(files[0].endsWith('snapshot-2025-08-01.json'));
   assert.ok(files[1].endsWith('snapshot-2025-09-01.json'));
 });
+
+test('listSnapshots ignores non-snapshot files in the directory', () => {
+  const dir = path.join(__dirname, 'fixtures', 'snapshots');
+  const files = listSnapshots(dir);
+  assert.ok(!files.some((f) => f.endsWith('README.md')));
+});
