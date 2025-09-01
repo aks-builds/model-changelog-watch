@@ -10,8 +10,17 @@ export function compareSnapshots(oldSnap, newSnap) {
     const o = oldModels[key], n = newModels[key];
     const fields = new Set([...Object.keys(o), ...Object.keys(n)]);
     for (const field of fields) {
-      if (JSON.stringify(o[field]) !== JSON.stringify(n[field])) {
-        changes.push({ type: 'modified', model: key, field, from: o[field], to: n[field] });
+      const ov = o[field], nv = n[field];
+      if (field === 'modalities' || field === 'supported_features') {
+        const a = ov || [], b = nv || [];
+        const sortedA = [...a].sort(), sortedB = [...b].sort();
+        if (JSON.stringify(sortedA) !== JSON.stringify(sortedB)) {
+          const added = b.filter((x) => !a.includes(x));
+          const removed = a.filter((x) => !b.includes(x));
+          changes.push({ type: 'modified', model: key, field, from: a, to: b, added, removed });
+        }
+      } else if (JSON.stringify(ov) !== JSON.stringify(nv)) {
+        changes.push({ type: 'modified', model: key, field, from: ov, to: nv });
       }
     }
   }
