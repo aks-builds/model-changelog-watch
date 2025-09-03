@@ -38,3 +38,19 @@ test('detects fields newly introduced in the new snapshot only', () => {
   const changes = compareSnapshots(oldSnap, newSnap);
   assert.ok(changes.some((c) => c.field === 'deprecated' && c.to === true));
 });
+
+test('detects modality additions and removals', () => {
+  const oldSnap = { models: { 'openai/gpt-4o': { modalities: ['text', 'image'] } } };
+  const newSnap = { models: { 'openai/gpt-4o': { modalities: ['text', 'audio'] } } };
+  const changes = compareSnapshots(oldSnap, newSnap);
+  const c = changes.find((c) => c.field === 'modalities');
+  assert.deepEqual(c.added, ['audio']);
+  assert.deepEqual(c.removed, ['image']);
+});
+
+test('ignores modalities that are just reordered', () => {
+  const oldSnap = { models: { 'openai/gpt-4o': { modalities: ['text', 'image'] } } };
+  const newSnap = { models: { 'openai/gpt-4o': { modalities: ['image', 'text'] } } };
+  const changes = compareSnapshots(oldSnap, newSnap);
+  assert.equal(changes.length, 0);
+});
