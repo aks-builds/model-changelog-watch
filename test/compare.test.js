@@ -54,3 +54,10 @@ test('ignores modalities that are just reordered', () => {
   const changes = compareSnapshots(oldSnap, newSnap);
   assert.equal(changes.length, 0);
 });
+
+test('orders changes deterministically by model key regardless of input order', () => {
+  const oldSnap = { models: { 'openai/gpt-5': { context_length: 1 }, 'anthropic/claude': { context_length: 1 } } };
+  const newSnap = { models: { 'openai/gpt-5': { context_length: 2 }, 'anthropic/claude': { context_length: 2 } } };
+  const changes = compareSnapshots(oldSnap, newSnap);
+  assert.deepEqual(changes.map((c) => c.model), ['anthropic/claude', 'openai/gpt-5']);
+});
