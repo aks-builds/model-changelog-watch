@@ -12,20 +12,35 @@ function stampFromFile(file) {
 function formatChange(c) {
   if (c.type === 'added') return bullet(`${c.model}: new model available`);
   if (c.type === 'removed') return bullet(`${c.model}: model removed`);
+  if (c.field === 'modalities' || c.field === 'supported_features') {
+    const parts = [];
+    if (c.added?.length) parts.push(`+${c.added.join(', +')}`);
+    if (c.removed?.length) parts.push(`-${c.removed.join(', -')}`);
+    return bullet(`${c.model}: ${c.field} changed (${parts.join(' ')})`);
+  }
   return bullet(`${c.model}: ${c.field} changed from ${JSON.stringify(c.from)} to ${JSON.stringify(c.to)}`);
 }
 
 export function buildChangelog(snapshotsDir) {
   const files = listSnapshots(snapshotsDir);
-  const lines = [heading('Model Changelog'), ''];
+  const sections = [];
   for (let i = 1; i < files.length; i++) {
     const oldSnap = JSON.parse(fs.readFileSync(files[i - 1], 'utf8'));
     const newSnap = JSON.parse(fs.readFileSync(files[i], 'utf8'));
     const changes = compareSnapshots(oldSnap, newSnap);
     if (!changes.length) continue;
-    lines.push(heading(`${stampFromFile(files[i - 1])} -> ${stampFromFile(files[i])}`, 2), '');
-    for (const c of changes) lines.push(formatChange(c));
-    lines.push('');
+    const byProvider = {};
+    for (const c of changes) {
+      const provider = c.model.split('/')[0];
+      (byProvider[provider] ||= []).push(c);
+    }
+    const lines = [heading(`${stampFromFile(files[i - 1])} -> ${stampFromFile(files[i])}`, 2), ''];
+    for (const provider of Object.keys(byProvider).sort()) {
+      lines.push(heading(provider, 3));
+      for (const c of byProvider[provider]) lines.push(formatChange(c));
+      lines.push('');
+    }
+    sections.push(lines.join('\n'));
   }
-  return lines.join('\n');
+  return [heading('Model Changelog'), '', ...sections].join('\n');
 }
