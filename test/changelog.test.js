@@ -13,3 +13,10 @@ test('buildChangelog flags added models and modified fields between snapshots', 
   assert.match(md, /openai\/gpt-5/);
   assert.match(md, /context_length/);
 });
+
+test('groups changelog entries by provider', () => {
+  const md = buildChangelog(snapshotsDir);
+  const anthropicIdx = md.indexOf('### anthropic');
+  const openaiIdx = md.indexOf('### openai');
+  assert.ok(anthropicIdx > -1 && openaiIdx > -1);
+});
