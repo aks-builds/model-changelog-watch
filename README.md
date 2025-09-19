@@ -34,3 +34,10 @@ mcw diff ./snapshots/snapshot-2025-07-01.json ./snapshots/snapshot-2025-08-01.js
 directory and prints (or writes) a markdown changelog with one section per
 transition, flagging added models, removed models, and any field-level
 changes in between.
+
+## Architecture
+
+- `src/snapshot.js` - merges provider spec files into a single dated snapshot.
+- `src/compare.js` - diffs two snapshots into a list of typed change records.
+- `src/changelog.js` - renders a sequence of snapshots into a markdown changelog.
+- `src/cli.js` - the `mcw` command-line interface.
