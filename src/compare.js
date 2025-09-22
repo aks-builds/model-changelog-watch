@@ -9,7 +9,7 @@ export function compareSnapshots(oldSnap, newSnap) {
     if (!inOld && inNew) { changes.push({ type: 'added', model: key }); continue; }
     const o = oldModels[key], n = newModels[key];
     const fields = new Set([...Object.keys(o), ...Object.keys(n)]);
-    for (const field of fields) {
+    for (const field of [...fields].sort()) {
       const ov = o[field], nv = n[field];
       if (field === 'modalities' || field === 'supported_features') {
         const a = ov || [], b = nv || [];
