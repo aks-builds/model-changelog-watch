@@ -61,3 +61,10 @@ test('orders changes deterministically by model key regardless of input order', 
   const changes = compareSnapshots(oldSnap, newSnap);
   assert.deepEqual(changes.map((c) => c.model), ['anthropic/claude', 'openai/gpt-5']);
 });
+
+test('orders field-level changes deterministically within a model', () => {
+  const oldSnap = { models: { 'openai/gpt-4o': { zeta: 1, alpha: 1 } } };
+  const newSnap = { models: { 'openai/gpt-4o': { zeta: 2, alpha: 2 } } };
+  const changes = compareSnapshots(oldSnap, newSnap);
+  assert.deepEqual(changes.map((c) => c.field), ['alpha', 'zeta']);
+});
