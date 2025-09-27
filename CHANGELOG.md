@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.3.0] - 2025-09-27
+### Added
+- Array-aware diffing for `modalities` and `supported_features`, reporting exactly what was added/removed.
+- Changelog entries are now grouped by provider.
+### Fixed
+- Change output (models and fields) is now sorted deterministically across runs.
+
 ## [0.2.0] - 2025-08-24
 ### Added
 - `mcw changelog` command generating a markdown changelog from a directory of dated snapshots.
