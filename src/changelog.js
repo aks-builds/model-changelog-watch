@@ -3,6 +3,7 @@ import path from 'node:path';
 import { listSnapshots } from './snapshot.js';
 import { compareSnapshots } from './compare.js';
 import { heading, bullet } from './markdown.js';
+import { isWithinRange } from './dates.js';
 
 function stampFromFile(file) {
   const m = path.basename(file).match(/snapshot-(.+)\.json$/);
@@ -21,8 +22,8 @@ function formatChange(c) {
   return bullet(`${c.model}: ${c.field} changed from ${JSON.stringify(c.from)} to ${JSON.stringify(c.to)}`);
 }
 
-export function buildChangelog(snapshotsDir) {
-  const files = listSnapshots(snapshotsDir);
+export function buildChangelog(snapshotsDir, opts = {}) {
+  const files = listSnapshots(snapshotsDir).filter((f) => isWithinRange(stampFromFile(f), opts.since, opts.until));
   const sections = [];
   for (let i = 1; i < files.length; i++) {
     const oldSnap = JSON.parse(fs.readFileSync(files[i - 1], 'utf8'));

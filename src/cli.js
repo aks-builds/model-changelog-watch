@@ -8,7 +8,7 @@ const HELP = `mcw - model-changelog-watch
 Usage:
   mcw snapshot --specs <dir> [--out <dir>]
   mcw diff <old.json> <new.json>
-  mcw changelog <snapshotsDir>
+  mcw changelog <snapshotsDir> [--since <date>] [--until <date>]
   mcw list <snapshotsDir>
   mcw --help
 `;
@@ -49,7 +49,7 @@ export function main(argv) {
     return 0;
   }
   if (command === 'changelog') {
-    const md = buildChangelog(positional[0]);
+    const md = buildChangelog(positional[0], { since: flags.since, until: flags.until });
     console.log(md);
     return 0;
   }
