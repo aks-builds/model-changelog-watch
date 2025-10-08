@@ -20,3 +20,8 @@ test('groups changelog entries by provider', () => {
   const openaiIdx = md.indexOf('### openai');
   assert.ok(anthropicIdx > -1 && openaiIdx > -1);
 });
+
+test('supports filtering by since/until date range', () => {
+  const md = buildChangelog(snapshotsDir, { since: '2025-09-01', until: '2025-09-01' });
+  assert.doesNotMatch(md, /gpt-5/);
+});
