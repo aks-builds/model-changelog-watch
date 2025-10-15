@@ -19,6 +19,8 @@ export function compareSnapshots(oldSnap, newSnap) {
           const removed = a.filter((x) => !b.includes(x));
           changes.push({ type: 'modified', model: key, field, from: a, to: b, added, removed });
         }
+      } else if (typeof ov === 'number' && typeof nv === 'number') {
+        if (ov !== nv) changes.push({ type: 'modified', model: key, field, from: ov, to: nv, delta: nv - ov });
       } else if (JSON.stringify(ov) !== JSON.stringify(nv)) {
         changes.push({ type: 'modified', model: key, field, from: ov, to: nv });
       }
