@@ -21,7 +21,7 @@ test('detects field-level modifications', () => {
   const oldSnap = { models: { 'openai/gpt-4o': { context_length: 128000 } } };
   const newSnap = { models: { 'openai/gpt-4o': { context_length: 256000 } } };
   const changes = compareSnapshots(oldSnap, newSnap);
-  assert.deepEqual(changes[0], { type: 'modified', model: 'openai/gpt-4o', field: 'context_length', from: 128000, to: 256000 });
+  assert.deepEqual(changes[0], { type: 'modified', model: 'openai/gpt-4o', field: 'context_length', from: 128000, to: 256000, delta: 128000 });
 });
 
 test('compareSnapshots reflects real changes between specs-v1 and specs-v2 fixtures', () => {
@@ -67,4 +67,11 @@ test('orders field-level changes deterministically within a model', () => {
   const newSnap = { models: { 'openai/gpt-4o': { zeta: 2, alpha: 2 } } };
   const changes = compareSnapshots(oldSnap, newSnap);
   assert.deepEqual(changes.map((c) => c.field), ['alpha', 'zeta']);
+});
+
+test('reports a negative delta when a numeric field decreases', () => {
+  const oldSnap = { models: { 'anthropic/claude': { rate_limits_rpm: 400 } } };
+  const newSnap = { models: { 'anthropic/claude': { rate_limits_rpm: 300 } } };
+  const changes = compareSnapshots(oldSnap, newSnap);
+  assert.equal(changes[0].delta, -100);
 });
