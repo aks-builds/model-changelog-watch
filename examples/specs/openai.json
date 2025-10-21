@@ -1,0 +1,12 @@
+{
+  "provider": "openai",
+  "models": [
+    {
+      "id": "gpt-4o",
+      "context_length": 128000,
+      "modalities": ["text", "image"],
+      "supported_features": ["function_calling", "json_mode"],
+      "rate_limits": { "rpm": 500, "tpm": 150000 }
+    }
+  ]
+}
