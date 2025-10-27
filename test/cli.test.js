@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,4 +28,10 @@ test('changelog prints a markdown changelog for a snapshots directory', () => {
   const out = execFileSync('node', [bin, 'changelog', snapshotsDir], { encoding: 'utf8' });
   assert.match(out, /Model Changelog/);
   assert.match(out, /openai\/gpt-5/);
+});
+
+test('package.json bin entry points to an existing executable file', () => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
+  const binPath = path.join(__dirname, '..', pkg.bin.mcw);
+  assert.ok(fs.existsSync(binPath));
 });
