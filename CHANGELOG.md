@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.4.0] - 2025-10-29
+### Added
+- `--since`/`--until` date filtering for `mcw changelog`.
+- Numeric fields (e.g. `context_length`) now report a signed delta on change.
+- `examples/` walkthrough with sample spec files.
+### Changed
+- CLI argument parsing extracted into `src/args.js`.
+### Fixed
+- `package.json` was missing the `bin`/`files` fields needed for a global install.
+
 ## [0.3.0] - 2025-09-27
 ### Added
 - Array-aware diffing for `modalities` and `supported_features`, reporting exactly what was added/removed.
