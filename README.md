@@ -41,3 +41,8 @@ changes in between.
 - `src/compare.js` - diffs two snapshots into a list of typed change records.
 - `src/changelog.js` - renders a sequence of snapshots into a markdown changelog.
 - `src/cli.js` - the `mcw` command-line interface.
+
+## Examples
+
+See [`examples/`](examples/) for a runnable walkthrough with sample spec
+files you can edit and re-snapshot.
