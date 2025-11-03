@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import path from 'node:path';
 import { parseArgs } from './args.js';
 import { mergeSpecs, writeSnapshot, listSnapshots } from './snapshot.js';
 import { compareSnapshots } from './compare.js';
@@ -11,10 +12,11 @@ Usage:
   mcw diff <old.json> <new.json>
   mcw changelog <snapshotsDir> [--since <date>] [--until <date>]
   mcw list <snapshotsDir>
+  mcw fetch --config <file> [--out <dir>]
   mcw --help
 `;
 
-export function main(argv) {
+export async function main(argv) {
   const { command, positional, flags } = parseArgs(argv);
   if (!command || command === '--help' || flags.help) {
     console.log(HELP);
@@ -44,6 +46,22 @@ export function main(argv) {
       const files = listSnapshots(positional[0]);
       for (const f of files) console.log(f);
       console.log(`${files.length} snapshot(s)`);
+      return 0;
+    }
+    if (command === 'fetch') {
+      if (!flags.config) {
+        console.error('mcw fetch requires --config <file> mapping provider names to spec URLs.');
+        return 1;
+      }
+      console.warn('mcw fetch performs live network requests and is not covered by automated tests.');
+      const { fetchAll } = await import('./fetch.js');
+      const sources = JSON.parse(fs.readFileSync(flags.config, 'utf8'));
+      const results = await fetchAll(sources);
+      const outDir = flags.out || '.';
+      fs.mkdirSync(outDir, { recursive: true });
+      for (const [provider, spec] of Object.entries(results)) {
+        fs.writeFileSync(path.join(outDir, `${provider}.json`), JSON.stringify(spec, null, 2) + '\n');
+      }
       return 0;
     }
     console.error(`Unknown command: ${command}`);
