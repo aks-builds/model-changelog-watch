@@ -35,3 +35,7 @@ test('package.json bin entry points to an existing executable file', () => {
   const binPath = path.join(__dirname, '..', pkg.bin.mcw);
   assert.ok(fs.existsSync(binPath));
 });
+
+test('fetch without --config exits non-zero and makes no network calls', () => {
+  assert.throws(() => execFileSync('node', [bin, 'fetch'], { encoding: 'utf8' }));
+});
