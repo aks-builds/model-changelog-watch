@@ -46,3 +46,11 @@ changes in between.
 
 See [`examples/`](examples/) for a runnable walkthrough with sample spec
 files you can edit and re-snapshot.
+
+## A note on network access
+
+Everything above operates on local JSON files. There is one exception: `mcw
+fetch` (backed by `src/fetch.js`) can optionally pull provider spec pages
+over the network. That code path is intentionally excluded from the test
+suite, since core diffing/changelog logic must stay deterministic and
+network-free.
