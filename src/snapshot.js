@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { todayStamp } from './dates.js';
 
 export function mergeSpecs(specsDir) {
   const files = fs.readdirSync(specsDir).filter((f) => f.endsWith('.json'));
@@ -20,8 +21,7 @@ export function mergeSpecs(specsDir) {
 
 export function writeSnapshot(outDir, snapshot) {
   fs.mkdirSync(outDir, { recursive: true });
-  const stamp = new Date().toISOString().slice(0, 10);
-  const file = path.join(outDir, `snapshot-${stamp}.json`);
+  const file = path.join(outDir, `snapshot-${todayStamp()}.json`);
   fs.writeFileSync(file, JSON.stringify(snapshot, null, 2) + '\n');
   return file;
 }
