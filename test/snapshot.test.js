@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mergeSpecs, listSnapshots } from '../src/snapshot.js';
+import { mergeSpecs, listSnapshots, writeSnapshot } from '../src/snapshot.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const specsV1 = path.join(__dirname, 'fixtures', 'specs-v1');
@@ -44,4 +44,11 @@ test('listSnapshots ignores non-snapshot files in the directory', () => {
   const dir = path.join(__dirname, 'fixtures', 'snapshots');
   const files = listSnapshots(dir);
   assert.ok(!files.some((f) => f.endsWith('README.md')));
+});
+
+test('writeSnapshot names the file using todayStamp format', () => {
+  const tmp = path.join(__dirname, 'fixtures', 'tmp-out');
+  const file = writeSnapshot(tmp, { models: {} });
+  assert.match(path.basename(file), /^snapshot-\d{4}-\d{2}-\d{2}\.json$/);
+  fs.rmSync(tmp, { recursive: true, force: true });
 });
