@@ -1,5 +1,7 @@
 # model-changelog-watch
 
+[![CI](https://github.com/aks-builds/model-changelog-watch/actions/workflows/ci.yml/badge.svg)](https://github.com/aks-builds/model-changelog-watch/actions/workflows/ci.yml)
+
 Track how LLM provider models silently change over time - context length,
 modalities, supported features, rate limits - separate from pricing.
 
