@@ -1,0 +1,12 @@
+{
+  "provider": "mistral",
+  "models": [
+    {
+      "id": "mistral-large",
+      "context_length": 128000,
+      "modalities": ["text"],
+      "supported_features": ["function_calling", "json_mode"],
+      "rate_limits": { "rpm": 200, "tpm": 100000 }
+    }
+  ]
+}
