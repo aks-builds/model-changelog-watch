@@ -1,13 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { compareSnapshots } from '../src/compare.js';
 import { mergeSpecs } from '../src/snapshot.js';
+import { fixturePath } from './helpers.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const specsV1 = path.join(__dirname, 'fixtures', 'specs-v1');
-const specsV2 = path.join(__dirname, 'fixtures', 'specs-v2');
+const specsV1 = fixturePath('specs-v1');
+const specsV2 = fixturePath('specs-v2');
 
 test('detects added and removed models', () => {
   const oldSnap = { models: { 'openai/gpt-4o': { context_length: 128000 } } };

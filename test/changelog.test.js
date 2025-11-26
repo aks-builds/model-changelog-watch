@@ -1,11 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { buildChangelog } from '../src/changelog.js';
+import { fixturePath } from './helpers.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const snapshotsDir = path.join(__dirname, 'fixtures', 'snapshots');
+const snapshotsDir = fixturePath('snapshots');
 
 test('buildChangelog flags added models and modified fields between snapshots', () => {
   const md = buildChangelog(snapshotsDir);

@@ -2,11 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { mergeSpecs, listSnapshots, writeSnapshot } from '../src/snapshot.js';
+import { fixturePath } from './helpers.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const specsV1 = path.join(__dirname, 'fixtures', 'specs-v1');
+const specsV1 = fixturePath('specs-v1');
 
 test('mergeSpecs merges provider files into a flat model map', () => {
   const snap = mergeSpecs(specsV1);
@@ -21,7 +20,7 @@ test('mergeSpecs strips the id field from stored model data', () => {
 });
 
 test('mergeSpecs throws a clear error on an empty specs directory', () => {
-  const emptyDir = path.join(__dirname, 'fixtures', 'empty-specs');
+  const emptyDir = fixturePath('empty-specs');
   fs.mkdirSync(emptyDir, { recursive: true });
   assert.throws(() => mergeSpecs(emptyDir), /No spec files/);
 });
@@ -33,21 +32,19 @@ test('mergeSpecs handles a model missing optional fields like rate_limits', () =
 });
 
 test('listSnapshots returns snapshot files sorted chronologically', () => {
-  const dir = path.join(__dirname, 'fixtures', 'snapshots');
-  const files = listSnapshots(dir);
+  const files = listSnapshots(fixturePath('snapshots'));
   assert.equal(files.length, 2);
   assert.ok(files[0].endsWith('snapshot-2025-08-01.json'));
   assert.ok(files[1].endsWith('snapshot-2025-09-01.json'));
 });
 
 test('listSnapshots ignores non-snapshot files in the directory', () => {
-  const dir = path.join(__dirname, 'fixtures', 'snapshots');
-  const files = listSnapshots(dir);
+  const files = listSnapshots(fixturePath('snapshots'));
   assert.ok(!files.some((f) => f.endsWith('README.md')));
 });
 
 test('writeSnapshot names the file using todayStamp format', () => {
-  const tmp = path.join(__dirname, 'fixtures', 'tmp-out');
+  const tmp = fixturePath('tmp-out');
   const file = writeSnapshot(tmp, { models: {} });
   assert.match(path.basename(file), /^snapshot-\d{4}-\d{2}-\d{2}\.json$/);
   fs.rmSync(tmp, { recursive: true, force: true });
