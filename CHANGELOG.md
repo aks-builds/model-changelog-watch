@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.5.0] - 2025-11-30
+### Added
+- Optional live fetch wrapper (`src/fetch.js`) and `mcw fetch --config` command, intentionally excluded from the test suite.
+- GitHub Actions CI workflow running the test suite on Node 18.x and 20.x.
+- `mistral` provider fixture.
+### Changed
+- Shared fixture-path helper (`test/helpers.js`) replaces repeated path.join() boilerplate across test files.
+
 ## [0.4.0] - 2025-10-29
 ### Added
 - `--since`/`--until` date filtering for `mcw changelog`.
