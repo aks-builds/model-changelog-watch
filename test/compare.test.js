@@ -19,7 +19,7 @@ test('detects field-level modifications', () => {
   const oldSnap = { models: { 'openai/gpt-4o': { context_length: 128000 } } };
   const newSnap = { models: { 'openai/gpt-4o': { context_length: 256000 } } };
   const changes = compareSnapshots(oldSnap, newSnap);
-  assert.deepEqual(changes[0], { type: 'modified', model: 'openai/gpt-4o', field: 'context_length', from: 128000, to: 256000, delta: 128000 });
+  assert.deepEqual(changes[0], { type: 'modified', model: 'openai/gpt-4o', field: 'context_length', from: 128000, to: 256000, delta: 128000, severity: 'info' });
 });
 
 test('compareSnapshots reflects real changes between specs-v1 and specs-v2 fixtures', () => {
@@ -72,4 +72,25 @@ test('reports a negative delta when a numeric field decreases', () => {
   const newSnap = { models: { 'anthropic/claude': { rate_limits_rpm: 300 } } };
   const changes = compareSnapshots(oldSnap, newSnap);
   assert.equal(changes[0].delta, -100);
+});
+
+test('marks a removed model as breaking severity', () => {
+  const oldSnap = { models: { 'openai/gpt-4o': { context_length: 128000 } } };
+  const newSnap = { models: {} };
+  const changes = compareSnapshots(oldSnap, newSnap);
+  assert.equal(changes[0].severity, 'breaking');
+});
+
+test('marks a decreased numeric field as breaking severity', () => {
+  const oldSnap = { models: { 'openai/gpt-4o': { context_length: 256000 } } };
+  const newSnap = { models: { 'openai/gpt-4o': { context_length: 128000 } } };
+  const changes = compareSnapshots(oldSnap, newSnap);
+  assert.equal(changes[0].severity, 'breaking');
+});
+
+test('marks a decreased rate limit as breaking severity', () => {
+  const oldSnap = { models: { 'openai/gpt-4o': { rate_limits: { rpm: 500 } } } };
+  const newSnap = { models: { 'openai/gpt-4o': { rate_limits: { rpm: 300 } } } };
+  const changes = compareSnapshots(oldSnap, newSnap);
+  assert.equal(changes[0].severity, 'breaking');
 });
