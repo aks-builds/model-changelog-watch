@@ -11,15 +11,16 @@ function stampFromFile(file) {
 }
 
 function formatChange(c) {
-  if (c.type === 'added') return bullet(`${c.model}: new model available`);
-  if (c.type === 'removed') return bullet(`${c.model}: model removed`);
+  const tag = c.severity === 'breaking' ? '**BREAKING**' : 'info';
+  if (c.type === 'added') return bullet(`[${tag}] ${c.model}: new model available`);
+  if (c.type === 'removed') return bullet(`[${tag}] ${c.model}: model removed`);
   if (c.field === 'modalities' || c.field === 'supported_features') {
     const parts = [];
     if (c.added?.length) parts.push(`+${c.added.join(', +')}`);
     if (c.removed?.length) parts.push(`-${c.removed.join(', -')}`);
-    return bullet(`${c.model}: ${c.field} changed (${parts.join(' ')})`);
+    return bullet(`[${tag}] ${c.model}: ${c.field} changed (${parts.join(' ')})`);
   }
-  return bullet(`${c.model}: ${c.field} changed from ${JSON.stringify(c.from)} to ${JSON.stringify(c.to)}`);
+  return bullet(`[${tag}] ${c.model}: ${c.field} changed from ${JSON.stringify(c.from)} to ${JSON.stringify(c.to)}`);
 }
 
 export function buildChangelog(snapshotsDir, opts = {}) {
