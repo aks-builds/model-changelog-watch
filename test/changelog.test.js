@@ -23,3 +23,8 @@ test('supports filtering by since/until date range', () => {
   const md = buildChangelog(snapshotsDir, { since: '2025-09-01', until: '2025-09-01' });
   assert.doesNotMatch(md, /gpt-5/);
 });
+
+test('changelog output tags breaking changes', () => {
+  const md = buildChangelog(snapshotsDir);
+  assert.match(md, /\*\*BREAKING\*\*/);
+});
