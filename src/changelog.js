@@ -29,7 +29,8 @@ export function buildChangelog(snapshotsDir, opts = {}) {
   for (let i = 1; i < files.length; i++) {
     const oldSnap = JSON.parse(fs.readFileSync(files[i - 1], 'utf8'));
     const newSnap = JSON.parse(fs.readFileSync(files[i], 'utf8'));
-    const changes = compareSnapshots(oldSnap, newSnap);
+    let changes = compareSnapshots(oldSnap, newSnap);
+    if (opts.severity) changes = changes.filter((c) => c.severity === opts.severity);
     if (!changes.length) continue;
     const byProvider = {};
     for (const c of changes) {

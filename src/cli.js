@@ -10,7 +10,7 @@ const HELP = `mcw - model-changelog-watch
 Usage:
   mcw snapshot --specs <dir> [--out <dir>]
   mcw diff <old.json> <new.json>
-  mcw changelog <snapshotsDir> [--since <date>] [--until <date>]
+  mcw changelog <snapshotsDir> [--since <date>] [--until <date>] [--severity breaking|info]
   mcw list <snapshotsDir>
   mcw fetch --config <file> [--out <dir>]
   mcw --help
@@ -33,12 +33,12 @@ export async function main(argv) {
       const oldSnap = JSON.parse(fs.readFileSync(positional[0], 'utf8'));
       const newSnap = JSON.parse(fs.readFileSync(positional[1], 'utf8'));
       const changes = compareSnapshots(oldSnap, newSnap);
-      for (const c of changes) console.log(`${c.type} ${c.model}${c.field ? ' ' + c.field : ''}`);
+      for (const c of changes) console.log(`[${c.severity}] ${c.type} ${c.model}${c.field ? ' ' + c.field : ''}`);
       if (!changes.length) console.log('No changes detected.');
       return 0;
     }
     if (command === 'changelog') {
-      const md = buildChangelog(positional[0], { since: flags.since, until: flags.until });
+      const md = buildChangelog(positional[0], { since: flags.since, until: flags.until, severity: flags.severity });
       console.log(md);
       return 0;
     }
