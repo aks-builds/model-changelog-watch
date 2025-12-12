@@ -39,3 +39,9 @@ test('package.json bin entry points to an existing executable file', () => {
 test('fetch without --config exits non-zero and makes no network calls', () => {
   assert.throws(() => execFileSync('node', [bin, 'fetch'], { encoding: 'utf8' }));
 });
+
+test('changelog --severity breaking only prints breaking changes', () => {
+  const out = execFileSync('node', [bin, 'changelog', snapshotsDir, '--severity', 'breaking'], { encoding: 'utf8' });
+  assert.match(out, /BREAKING/);
+  assert.doesNotMatch(out, /\[info\]/);
+});
