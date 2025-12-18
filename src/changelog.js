@@ -45,5 +45,8 @@ export function buildChangelog(snapshotsDir, opts = {}) {
     }
     sections.push(lines.join('\n'));
   }
+  if (!sections.length) {
+    return [heading('Model Changelog'), '', 'No changes detected across the given snapshots.'].join('\n');
+  }
   return [heading('Model Changelog'), '', ...sections].join('\n');
 }
