@@ -28,3 +28,8 @@ test('changelog output tags breaking changes', () => {
   const md = buildChangelog(snapshotsDir);
   assert.match(md, /\*\*BREAKING\*\*/);
 });
+
+test('reports explicitly when there are no changes to show', () => {
+  const md = buildChangelog(snapshotsDir, { since: '2025-09-01', until: '2025-09-01' });
+  assert.match(md, /No changes detected/);
+});
