@@ -5,6 +5,9 @@ import { mergeSpecs, writeSnapshot, listSnapshots } from './snapshot.js';
 import { compareSnapshots } from './compare.js';
 import { buildChangelog } from './changelog.js';
 
+const EXIT_OK = 0;
+const EXIT_ERROR = 1;
+
 const HELP = `mcw - model-changelog-watch
 
 Usage:
@@ -20,14 +23,14 @@ export async function main(argv) {
   const { command, positional, flags } = parseArgs(argv);
   if (!command || command === '--help' || flags.help) {
     console.log(HELP);
-    return 0;
+    return EXIT_OK;
   }
   try {
     if (command === 'snapshot') {
       const snap = mergeSpecs(flags.specs);
       const file = writeSnapshot(flags.out || 'snapshots', snap);
       console.log(`Wrote ${file}`);
-      return 0;
+      return EXIT_OK;
     }
     if (command === 'diff') {
       const oldSnap = JSON.parse(fs.readFileSync(positional[0], 'utf8'));
@@ -35,23 +38,23 @@ export async function main(argv) {
       const changes = compareSnapshots(oldSnap, newSnap);
       for (const c of changes) console.log(`[${c.severity}] ${c.type} ${c.model}${c.field ? ' ' + c.field : ''}`);
       if (!changes.length) console.log('No changes detected.');
-      return 0;
+      return EXIT_OK;
     }
     if (command === 'changelog') {
       const md = buildChangelog(positional[0], { since: flags.since, until: flags.until, severity: flags.severity });
       console.log(md);
-      return 0;
+      return EXIT_OK;
     }
     if (command === 'list') {
       const files = listSnapshots(positional[0]);
       for (const f of files) console.log(f);
       console.log(`${files.length} snapshot(s)`);
-      return 0;
+      return EXIT_OK;
     }
     if (command === 'fetch') {
       if (!flags.config) {
         console.error('mcw fetch requires --config <file> mapping provider names to spec URLs.');
-        return 1;
+        return EXIT_ERROR;
       }
       console.warn('mcw fetch performs live network requests and is not covered by automated tests.');
       const { fetchAll } = await import('./fetch.js');
@@ -62,12 +65,12 @@ export async function main(argv) {
       for (const [provider, spec] of Object.entries(results)) {
         fs.writeFileSync(path.join(outDir, `${provider}.json`), JSON.stringify(spec, null, 2) + '\n');
       }
-      return 0;
+      return EXIT_OK;
     }
     console.error(`Unknown command: ${command}`);
-    return 1;
+    return EXIT_ERROR;
   } catch (err) {
     console.error(`Error: ${err.message}`);
-    return 1;
+    return EXIT_ERROR;
   }
 }
