@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.6.0] - 2025-12-29
+### Added
+- Every change is now classified with a severity (`breaking` or `info`); removed models, decreased numeric fields, dropped features/modalities, and lowered rate limits are all flagged breaking.
+- `mcw changelog --severity breaking|info` filter.
+- `TROUBLESHOOTING.md`.
+### Fixed
+- Changelog printed an empty heading with no explanation when there was nothing to report; it now says so explicitly.
+
 ## [0.5.0] - 2025-11-30
 ### Added
 - Optional live fetch wrapper (`src/fetch.js`) and `mcw fetch --config` command, intentionally excluded from the test suite.
