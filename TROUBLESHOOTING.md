@@ -11,3 +11,7 @@ suite. Check your `--config` file's URLs and your network connection.
 `mcw changelog` only reports a difference when there is at least one field
 change between two consecutive snapshots. If nothing changed, it says so
 explicitly.
+
+## Everything is tagged "breaking" and it's noisy
+Use `mcw changelog <dir> --severity info` to see only non-breaking changes,
+or `--severity breaking` to focus on what actually needs attention.
