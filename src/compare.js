@@ -33,3 +33,10 @@ export function compareSnapshots(oldSnap, newSnap) {
   }
   return changes;
 }
+
+export function summarize(changes) {
+  return changes.reduce((acc, c) => {
+    acc[c.type] = (acc[c.type] || 0) + 1;
+    return acc;
+  }, { added: 0, removed: 0, modified: 0 });
+}
