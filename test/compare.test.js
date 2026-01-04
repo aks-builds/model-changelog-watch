@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { compareSnapshots } from '../src/compare.js';
+import { compareSnapshots, summarize } from '../src/compare.js';
 import { mergeSpecs } from '../src/snapshot.js';
 import { fixturePath } from './helpers.js';
 
@@ -93,4 +93,9 @@ test('marks a decreased rate limit as breaking severity', () => {
   const newSnap = { models: { 'openai/gpt-4o': { rate_limits: { rpm: 300 } } } };
   const changes = compareSnapshots(oldSnap, newSnap);
   assert.equal(changes[0].severity, 'breaking');
+});
+
+test('summarize counts changes by type', () => {
+  const changes = [{ type: 'added' }, { type: 'added' }, { type: 'removed' }, { type: 'modified' }];
+  assert.deepEqual(summarize(changes), { added: 2, removed: 1, modified: 1 });
 });
