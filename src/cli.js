@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from './args.js';
 import { mergeSpecs, writeSnapshot, listSnapshots } from './snapshot.js';
-import { compareSnapshots } from './compare.js';
+import { compareSnapshots, summarize } from './compare.js';
 import { buildChangelog } from './changelog.js';
 
 const EXIT_OK = 0;
@@ -12,7 +12,7 @@ const HELP = `mcw - model-changelog-watch
 
 Usage:
   mcw snapshot --specs <dir> [--out <dir>]
-  mcw diff <old.json> <new.json>
+  mcw diff <old.json> <new.json> [--summary-only]
   mcw changelog <snapshotsDir> [--since <date>] [--until <date>] [--severity breaking|info]
   mcw list <snapshotsDir>
   mcw fetch --config <file> [--out <dir>]
@@ -36,6 +36,10 @@ export async function main(argv) {
       const oldSnap = JSON.parse(fs.readFileSync(positional[0], 'utf8'));
       const newSnap = JSON.parse(fs.readFileSync(positional[1], 'utf8'));
       const changes = compareSnapshots(oldSnap, newSnap);
+      if (flags['summary-only']) {
+        console.log(JSON.stringify(summarize(changes), null, 2));
+        return EXIT_OK;
+      }
       for (const c of changes) console.log(`[${c.severity}] ${c.type} ${c.model}${c.field ? ' ' + c.field : ''}`);
       if (!changes.length) console.log('No changes detected.');
       return EXIT_OK;
