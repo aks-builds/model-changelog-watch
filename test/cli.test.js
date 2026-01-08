@@ -45,3 +45,11 @@ test('changelog --severity breaking only prints breaking changes', () => {
   assert.match(out, /BREAKING/);
   assert.doesNotMatch(out, /\[info\]/);
 });
+
+test('diff --summary-only prints JSON totals instead of a full listing', () => {
+  const oldFile = path.join(__dirname, 'fixtures', 'snapshots', 'snapshot-2025-08-01.json');
+  const newFile = path.join(__dirname, 'fixtures', 'snapshots', 'snapshot-2025-09-01.json');
+  const out = execFileSync('node', [bin, 'diff', oldFile, newFile, '--summary-only'], { encoding: 'utf8' });
+  const summary = JSON.parse(out);
+  assert.ok(summary.added >= 1);
+});
