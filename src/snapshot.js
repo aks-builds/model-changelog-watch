@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { todayStamp } from './dates.js';
+import { validateSpec } from './validate.js';
 
 export function mergeSpecs(specsDir) {
   const files = fs.readdirSync(specsDir).filter((f) => f.endsWith('.json'));
@@ -10,6 +11,7 @@ export function mergeSpecs(specsDir) {
   const models = {};
   for (const file of files) {
     const spec = JSON.parse(fs.readFileSync(path.join(specsDir, file), 'utf8'));
+    validateSpec(spec, file);
     for (const model of spec.models) {
       const key = `${spec.provider}/${model.id}`;
       const { id, ...rest } = model;
