@@ -49,3 +49,11 @@ test('writeSnapshot names the file using todayStamp format', () => {
   assert.match(path.basename(file), /^snapshot-\d{4}-\d{2}-\d{2}\.json$/);
   fs.rmSync(tmp, { recursive: true, force: true });
 });
+
+test('mergeSpecs surfaces validation errors with the offending filename', () => {
+  const badDir = fixturePath('bad-specs');
+  fs.mkdirSync(badDir, { recursive: true });
+  fs.writeFileSync(path.join(badDir, 'broken.json'), JSON.stringify({ models: [] }));
+  assert.throws(() => mergeSpecs(badDir), /broken\.json/);
+  fs.rmSync(badDir, { recursive: true, force: true });
+});
