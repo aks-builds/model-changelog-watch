@@ -56,3 +56,6 @@ fetch` (backed by `src/fetch.js`) can optionally pull provider spec pages
 over the network. That code path is intentionally excluded from the test
 suite, since core diffing/changelog logic must stay deterministic and
 network-free.
+
+See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) if a command isn't behaving the
+way you expect.
