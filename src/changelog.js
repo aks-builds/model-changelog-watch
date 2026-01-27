@@ -5,7 +5,7 @@ import { compareSnapshots } from './compare.js';
 import { heading, bullet } from './markdown.js';
 import { isWithinRange } from './dates.js';
 
-function stampFromFile(file) {
+function snapshotStamp(file) {
   const m = path.basename(file).match(/snapshot-(.+)\.json$/);
   return m ? m[1] : path.basename(file);
 }
@@ -24,7 +24,7 @@ function formatChange(c) {
 }
 
 export function buildChangelog(snapshotsDir, opts = {}) {
-  const files = listSnapshots(snapshotsDir).filter((f) => isWithinRange(stampFromFile(f), opts.since, opts.until));
+  const files = listSnapshots(snapshotsDir).filter((f) => isWithinRange(snapshotStamp(f), opts.since, opts.until));
   const sections = [];
   for (let i = 1; i < files.length; i++) {
     const oldSnap = JSON.parse(fs.readFileSync(files[i - 1], 'utf8'));
@@ -37,7 +37,7 @@ export function buildChangelog(snapshotsDir, opts = {}) {
       const provider = c.model.split('/')[0];
       (byProvider[provider] ||= []).push(c);
     }
-    const lines = [heading(`${stampFromFile(files[i - 1])} -> ${stampFromFile(files[i])}`, 2), ''];
+    const lines = [heading(`${snapshotStamp(files[i - 1])} -> ${snapshotStamp(files[i])}`, 2), ''];
     for (const provider of Object.keys(byProvider).sort()) {
       lines.push(heading(provider, 3));
       for (const c of byProvider[provider]) lines.push(formatChange(c));
