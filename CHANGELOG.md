@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-01-29
+### Added
+- `summarize()` and `mcw diff --summary-only` for quick added/removed/modified totals.
+- `validate.js` schema checks, wired into `mergeSpecs` so malformed spec files fail fast with a filename-scoped error.
+- `.nvmrc` pinning Node 18.
+
 ## [0.6.0] - 2025-12-29
 ### Added
 - Every change is now classified with a severity (`breaking` or `info`); removed models, decreased numeric fields, dropped features/modalities, and lowered rate limits are all flagged breaking.
