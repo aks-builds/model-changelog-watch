@@ -53,3 +53,13 @@ test('diff --summary-only prints JSON totals instead of a full listing', () => {
   const summary = JSON.parse(out);
   assert.ok(summary.added >= 1);
 });
+
+test('end-to-end: snapshot -> list -> changelog against real spec files', () => {
+  const tmpOut = path.join(__dirname, 'fixtures', 'tmp-e2e');
+  execFileSync('node', [bin, 'snapshot', '--specs', path.join(__dirname, 'fixtures', 'specs-v1'), '--out', tmpOut], { encoding: 'utf8' });
+  const listOut = execFileSync('node', [bin, 'list', tmpOut], { encoding: 'utf8' });
+  assert.match(listOut, /1 snapshot\(s\)/);
+  const changelogOut = execFileSync('node', [bin, 'changelog', tmpOut], { encoding: 'utf8' });
+  assert.match(changelogOut, /No changes detected/);
+  fs.rmSync(tmpOut, { recursive: true, force: true });
+});
