@@ -20,9 +20,22 @@ export function compareSnapshots(oldSnap, newSnap) {
           changes.push({ type: 'modified', model: key, field, from: a, to: b, added, removed, severity: removed.length ? 'breaking' : 'info' });
         }
       } else if (field === 'rate_limits') {
-        if (JSON.stringify(ov) !== JSON.stringify(nv)) {
-          const decreased = Object.keys(nv || {}).some((k) => typeof nv[k] === 'number' && typeof (ov || {})[k] === 'number' && nv[k] < ov[k]);
-          changes.push({ type: 'modified', model: key, field, from: ov, to: nv, severity: decreased ? 'breaking' : 'info' });
+        const a = ov || {}, b = nv || {};
+        const subkeys = new Set([...Object.keys(a), ...Object.keys(b)]);
+        for (const sub of [...subkeys].sort()) {
+          const av = a[sub], bv = b[sub];
+          if (av !== bv) {
+            const bothNumeric = typeof av === 'number' && typeof bv === 'number';
+            changes.push({
+              type: 'modified',
+              model: key,
+              field: `rate_limits.${sub}`,
+              from: av,
+              to: bv,
+              delta: bothNumeric ? bv - av : null,
+              severity: bothNumeric && bv < av ? 'breaking' : 'info',
+            });
+          }
         }
       } else if (typeof ov === 'number' && typeof nv === 'number') {
         if (ov !== nv) changes.push({ type: 'modified', model: key, field, from: ov, to: nv, delta: nv - ov, severity: nv < ov ? 'breaking' : 'info' });
