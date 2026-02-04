@@ -99,3 +99,12 @@ test('summarize counts changes by type', () => {
   const changes = [{ type: 'added' }, { type: 'added' }, { type: 'removed' }, { type: 'modified' }];
   assert.deepEqual(summarize(changes), { added: 2, removed: 1, modified: 1 });
 });
+
+test('reports each rate_limits subfield as its own change with a delta', () => {
+  const oldSnap = { models: { 'openai/gpt-4o': { rate_limits: { rpm: 500, tpm: 150000 } } } };
+  const newSnap = { models: { 'openai/gpt-4o': { rate_limits: { rpm: 300, tpm: 150000 } } } };
+  const changes = compareSnapshots(oldSnap, newSnap);
+  assert.equal(changes.length, 1);
+  assert.equal(changes[0].field, 'rate_limits.rpm');
+  assert.equal(changes[0].delta, -200);
+});
