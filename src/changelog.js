@@ -20,24 +20,31 @@ function formatChange(c) {
     if (c.removed?.length) parts.push(`-${c.removed.join(', -')}`);
     return bullet(`[${tag}] ${c.model}: ${c.field} changed (${parts.join(' ')})`);
   }
+  if (c.delta != null) {
+    const sign = c.delta > 0 ? '+' : '';
+    return bullet(`[${tag}] ${c.model}: ${c.field} ${c.from} -> ${c.to} (${sign}${c.delta})`);
+  }
   return bullet(`[${tag}] ${c.model}: ${c.field} changed from ${JSON.stringify(c.from)} to ${JSON.stringify(c.to)}`);
 }
 
 export function buildChangelog(snapshotsDir, opts = {}) {
   const files = listSnapshots(snapshotsDir).filter((f) => isWithinRange(snapshotStamp(f), opts.since, opts.until));
   const sections = [];
+  const tocEntries = [];
   for (let i = 1; i < files.length; i++) {
     const oldSnap = JSON.parse(fs.readFileSync(files[i - 1], 'utf8'));
     const newSnap = JSON.parse(fs.readFileSync(files[i], 'utf8'));
     let changes = compareSnapshots(oldSnap, newSnap);
     if (opts.severity) changes = changes.filter((c) => c.severity === opts.severity);
     if (!changes.length) continue;
+    const from = snapshotStamp(files[i - 1]), to = snapshotStamp(files[i]);
+    tocEntries.push(`${from} -> ${to}`);
     const byProvider = {};
     for (const c of changes) {
       const provider = c.model.split('/')[0];
       (byProvider[provider] ||= []).push(c);
     }
-    const lines = [heading(`${snapshotStamp(files[i - 1])} -> ${snapshotStamp(files[i])}`, 2), ''];
+    const lines = [heading(`${from} -> ${to}`, 2), ''];
     for (const provider of Object.keys(byProvider).sort()) {
       lines.push(heading(provider, 3));
       for (const c of byProvider[provider]) lines.push(formatChange(c));
@@ -48,5 +55,6 @@ export function buildChangelog(snapshotsDir, opts = {}) {
   if (!sections.length) {
     return [heading('Model Changelog'), '', 'No changes detected across the given snapshots.'].join('\n');
   }
-  return [heading('Model Changelog'), '', ...sections].join('\n');
+  const toc = tocEntries.length > 1 ? [heading('Contents', 2), ...tocEntries.map((t) => bullet(t)), ''].join('\n') : '';
+  return [heading('Model Changelog'), '', toc, ...sections].join('\n');
 }
