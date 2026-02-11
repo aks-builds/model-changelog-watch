@@ -13,7 +13,7 @@ const HELP = `mcw - model-changelog-watch
 Usage:
   mcw snapshot --specs <dir> [--out <dir>]
   mcw diff <old.json> <new.json> [--summary-only]
-  mcw changelog <snapshotsDir> [--since <date>] [--until <date>] [--severity breaking|info]
+  mcw changelog <snapshotsDir> [--since <date>] [--until <date>] [--severity breaking|info] [--out <file>] [--append]
   mcw list <snapshotsDir>
   mcw fetch --config <file> [--out <dir>]
   mcw --help
@@ -46,7 +46,13 @@ export async function main(argv) {
     }
     if (command === 'changelog') {
       const md = buildChangelog(positional[0], { since: flags.since, until: flags.until, severity: flags.severity });
-      console.log(md);
+      if (flags.out) {
+        if (flags.append && fs.existsSync(flags.out)) fs.appendFileSync(flags.out, '\n' + md);
+        else fs.writeFileSync(flags.out, md);
+        console.log(`Wrote changelog to ${flags.out}`);
+      } else {
+        console.log(md);
+      }
       return EXIT_OK;
     }
     if (command === 'list') {
