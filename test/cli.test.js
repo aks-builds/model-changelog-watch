@@ -63,3 +63,14 @@ test('end-to-end: snapshot -> list -> changelog against real spec files', () => 
   assert.match(changelogOut, /No changes detected/);
   fs.rmSync(tmpOut, { recursive: true, force: true });
 });
+
+test('changelog --out writes to a file, and --append appends on subsequent runs', () => {
+  const outFile = path.join(__dirname, 'fixtures', 'tmp-changelog-out.md');
+  if (fs.existsSync(outFile)) fs.rmSync(outFile);
+  execFileSync('node', [bin, 'changelog', snapshotsDir, '--out', outFile], { encoding: 'utf8' });
+  const first = fs.readFileSync(outFile, 'utf8');
+  execFileSync('node', [bin, 'changelog', snapshotsDir, '--out', outFile, '--append'], { encoding: 'utf8' });
+  const second = fs.readFileSync(outFile, 'utf8');
+  assert.ok(second.length > first.length);
+  fs.rmSync(outFile);
+});
