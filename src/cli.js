@@ -57,7 +57,7 @@ export async function main(argv) {
     }
     if (command === 'list') {
       const files = listSnapshots(positional[0]);
-      for (const f of files) console.log(f);
+      for (const f of files) console.log(path.basename(f));
       console.log(`${files.length} snapshot(s)`);
       return EXIT_OK;
     }
