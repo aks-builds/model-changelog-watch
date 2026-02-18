@@ -74,3 +74,8 @@ test('changelog --out writes to a file, and --append appends on subsequent runs'
   assert.ok(second.length > first.length);
   fs.rmSync(outFile);
 });
+
+test('list output does not leak the snapshots directory path', () => {
+  const out = execFileSync('node', [bin, 'list', snapshotsDir], { encoding: 'utf8' });
+  assert.doesNotMatch(out, /fixtures/);
+});
