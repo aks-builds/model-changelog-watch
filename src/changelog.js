@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { listSnapshots } from './snapshot.js';
-import { compareSnapshots } from './compare.js';
-import { heading, bullet } from './markdown.js';
+import { compareSnapshots, summarize } from './compare.js';
+import { heading, bullet, table } from './markdown.js';
 import { isWithinRange } from './dates.js';
 
 function snapshotStamp(file) {
@@ -39,12 +39,18 @@ export function buildChangelog(snapshotsDir, opts = {}) {
     if (!changes.length) continue;
     const from = snapshotStamp(files[i - 1]), to = snapshotStamp(files[i]);
     tocEntries.push(`${from} -> ${to}`);
+    const counts = summarize(changes);
     const byProvider = {};
     for (const c of changes) {
       const provider = c.model.split('/')[0];
       (byProvider[provider] ||= []).push(c);
     }
-    const lines = [heading(`${from} -> ${to}`, 2), ''];
+    const lines = [
+      heading(`${from} -> ${to}`, 2),
+      '',
+      table(['Added', 'Removed', 'Modified'], [[counts.added, counts.removed, counts.modified]]),
+      '',
+    ];
     for (const provider of Object.keys(byProvider).sort()) {
       lines.push(heading(provider, 3));
       for (const c of byProvider[provider]) lines.push(formatChange(c));
