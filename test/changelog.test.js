@@ -46,3 +46,8 @@ test('generates a table of contents when there is more than one transition', () 
   assert.match(md, /## Contents/);
   fs2.rmSync(tmp, { recursive: true, force: true });
 });
+
+test('shows a per-section change-count table', () => {
+  const md = buildChangelog(snapshotsDir);
+  assert.match(md, /\| Added \| Removed \| Modified \|/);
+});
