@@ -4,6 +4,15 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-02-27
+### Added
+- `rate_limits` is now diffed per key (e.g. `rate_limits.rpm`) with its own delta, instead of one opaque object-level change.
+- Changelog table of contents for multi-transition output, and a per-section change-count table.
+- `mcw changelog --out <file> [--append]`.
+- `SECURITY.md`.
+### Fixed
+- `mcw list` printed full absolute paths instead of filenames, leaking local filesystem layout.
+
 ## [0.7.0] - 2026-01-29
 ### Added
 - `summarize()` and `mcw diff --summary-only` for quick added/removed/modified totals.
