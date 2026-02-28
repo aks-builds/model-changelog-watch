@@ -59,3 +59,10 @@ network-free.
 
 See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) if a command isn't behaving the
 way you expect.
+
+## Why not just watch pricing pages?
+
+Pricing changes are usually announced and easy to scrape. Capability
+changes - a smaller context window on an existing model ID, a dropped
+modality, a quietly lowered rate limit - are not, and they are what actually
+break integrations. This project is deliberately scoped to that gap.
