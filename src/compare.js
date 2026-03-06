@@ -1,4 +1,5 @@
-export function compareSnapshots(oldSnap, newSnap) {
+export function compareSnapshots(oldSnap, newSnap, opts = {}) {
+  const ignore = new Set(opts.ignoreFields || []);
   const changes = [];
   const oldModels = oldSnap.models || {};
   const newModels = newSnap.models || {};
@@ -10,6 +11,7 @@ export function compareSnapshots(oldSnap, newSnap) {
     const o = oldModels[key], n = newModels[key];
     const fields = new Set([...Object.keys(o), ...Object.keys(n)]);
     for (const field of [...fields].sort()) {
+      if (ignore.has(field)) continue;
       const ov = o[field], nv = n[field];
       if (field === 'modalities' || field === 'supported_features') {
         const a = ov || [], b = nv || [];
