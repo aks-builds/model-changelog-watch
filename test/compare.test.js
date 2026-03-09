@@ -108,3 +108,10 @@ test('reports each rate_limits subfield as its own change with a delta', () => {
   assert.equal(changes[0].field, 'rate_limits.rpm');
   assert.equal(changes[0].delta, -200);
 });
+
+test('compareSnapshots ignores fields listed in ignoreFields', () => {
+  const oldSnap = { models: { 'openai/gpt-4o': { context_length: 128000, notes: 'a' } } };
+  const newSnap = { models: { 'openai/gpt-4o': { context_length: 128000, notes: 'b' } } };
+  const changes = compareSnapshots(oldSnap, newSnap, { ignoreFields: ['notes'] });
+  assert.equal(changes.length, 0);
+});
