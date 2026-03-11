@@ -4,6 +4,7 @@ import { parseArgs } from './args.js';
 import { mergeSpecs, writeSnapshot, listSnapshots } from './snapshot.js';
 import { compareSnapshots, summarize } from './compare.js';
 import { buildChangelog } from './changelog.js';
+import { loadConfig } from './config.js';
 
 const EXIT_OK = 0;
 const EXIT_ERROR = 1;
@@ -12,8 +13,8 @@ const HELP = `mcw - model-changelog-watch
 
 Usage:
   mcw snapshot --specs <dir> [--out <dir>]
-  mcw diff <old.json> <new.json> [--summary-only]
-  mcw changelog <snapshotsDir> [--since <date>] [--until <date>] [--severity breaking|info] [--out <file>] [--append]
+  mcw diff <old.json> <new.json> [--summary-only] [--ignore field1,field2]
+  mcw changelog <snapshotsDir> [--since <date>] [--until <date>] [--severity breaking|info] [--out <file>] [--append] [--ignore field1,field2]
   mcw list <snapshotsDir>
   mcw fetch --config <file> [--out <dir>]
   mcw --help
@@ -25,6 +26,8 @@ export async function main(argv) {
     console.log(HELP);
     return EXIT_OK;
   }
+  const config = loadConfig();
+  const ignoreFields = flags.ignore ? flags.ignore.split(',') : config.ignoreFields;
   try {
     if (command === 'snapshot') {
       const snap = mergeSpecs(flags.specs);
@@ -35,7 +38,7 @@ export async function main(argv) {
     if (command === 'diff') {
       const oldSnap = JSON.parse(fs.readFileSync(positional[0], 'utf8'));
       const newSnap = JSON.parse(fs.readFileSync(positional[1], 'utf8'));
-      const changes = compareSnapshots(oldSnap, newSnap);
+      const changes = compareSnapshots(oldSnap, newSnap, { ignoreFields });
       if (flags['summary-only']) {
         console.log(JSON.stringify(summarize(changes), null, 2));
         return EXIT_OK;
@@ -45,7 +48,7 @@ export async function main(argv) {
       return EXIT_OK;
     }
     if (command === 'changelog') {
-      const md = buildChangelog(positional[0], { since: flags.since, until: flags.until, severity: flags.severity });
+      const md = buildChangelog(positional[0], { since: flags.since, until: flags.until, severity: flags.severity, ignoreFields });
       if (flags.out) {
         if (flags.append && fs.existsSync(flags.out)) fs.appendFileSync(flags.out, '\n' + md);
         else fs.writeFileSync(flags.out, md);

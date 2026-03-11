@@ -34,7 +34,7 @@ export function buildChangelog(snapshotsDir, opts = {}) {
   for (let i = 1; i < files.length; i++) {
     const oldSnap = JSON.parse(fs.readFileSync(files[i - 1], 'utf8'));
     const newSnap = JSON.parse(fs.readFileSync(files[i], 'utf8'));
-    let changes = compareSnapshots(oldSnap, newSnap);
+    let changes = compareSnapshots(oldSnap, newSnap, { ignoreFields: opts.ignoreFields });
     if (opts.severity) changes = changes.filter((c) => c.severity === opts.severity);
     if (!changes.length) continue;
     const from = snapshotStamp(files[i - 1]), to = snapshotStamp(files[i]);
