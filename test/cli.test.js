@@ -79,3 +79,10 @@ test('list output does not leak the snapshots directory path', () => {
   const out = execFileSync('node', [bin, 'list', snapshotsDir], { encoding: 'utf8' });
   assert.doesNotMatch(out, /fixtures/);
 });
+
+test('diff --ignore excludes specified fields from comparison', () => {
+  const oldFile2 = path.join(__dirname, 'fixtures', 'snapshots', 'snapshot-2025-08-01.json');
+  const newFile2 = path.join(__dirname, 'fixtures', 'snapshots', 'snapshot-2025-09-01.json');
+  const out = execFileSync('node', [bin, 'diff', oldFile2, newFile2, '--ignore', 'context_length'], { encoding: 'utf8' });
+  assert.doesNotMatch(out, /context_length/);
+});
