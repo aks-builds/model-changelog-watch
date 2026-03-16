@@ -66,3 +66,14 @@ Pricing changes are usually announced and easy to scrape. Capability
 changes - a smaller context window on an existing model ID, a dropped
 modality, a quietly lowered rate limit - are not, and they are what actually
 break integrations. This project is deliberately scoped to that gap.
+
+## Configuration
+
+Create a `.mcwrc.json` in your working directory to ignore noisy fields
+during diffing:
+
+```json
+{ "ignoreFields": ["generated_at"] }
+```
+
+Or pass `--ignore field1,field2` on the command line for a one-off run.
