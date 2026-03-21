@@ -83,7 +83,11 @@ export async function main(argv) {
     console.error(`Unknown command: ${command}`);
     return EXIT_ERROR;
   } catch (err) {
-    console.error(`Error: ${err.message}`);
+    if (err.code === 'ENOENT') {
+      console.error(`Error: file not found: ${err.path}`);
+    } else {
+      console.error(`Error: ${err.message}`);
+    }
     return EXIT_ERROR;
   }
 }
