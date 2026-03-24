@@ -86,3 +86,13 @@ test('diff --ignore excludes specified fields from comparison', () => {
   const out = execFileSync('node', [bin, 'diff', oldFile2, newFile2, '--ignore', 'context_length'], { encoding: 'utf8' });
   assert.doesNotMatch(out, /context_length/);
 });
+
+test('diff reports a friendly error for a missing snapshot file', () => {
+  let stderr = '';
+  try {
+    execFileSync('node', [bin, 'diff', 'does-not-exist.json', 'also-missing.json'], { encoding: 'utf8' });
+  } catch (err) {
+    stderr = err.stderr.toString();
+  }
+  assert.match(stderr, /file not found/);
+});
