@@ -6,7 +6,10 @@
   "license": "MIT",
   "private": true,
   "engines": { "node": ">=18" },
-  "scripts": { "test": "node --test test/*.test.js" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:watch": "node --test --watch test/*.test.js"
+  },
   "bin": { "mcw": "bin/mcw.js" },
   "files": ["bin", "src"]
 }
