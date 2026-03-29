@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-03-29
+### Added
+- `.mcwrc.json` (`ignoreFields`) and a matching `--ignore` flag to silence noisy fields in diff/changelog output.
+- `npm run test:watch`.
+### Fixed
+- Missing snapshot files produced a raw Node stack trace; now reported as a friendly `file not found` error.
+
 ## [0.8.0] - 2026-02-27
 ### Added
 - `rate_limits` is now diffed per key (e.g. `rate_limits.rpm`) with its own delta, instead of one opaque object-level change.
