@@ -15,3 +15,7 @@ explicitly.
 ## Everything is tagged "breaking" and it's noisy
 Use `mcw changelog <dir> --severity info` to see only non-breaking changes,
 or `--severity breaking` to focus on what actually needs attention.
+
+## Too many noisy field changes
+Add a `.mcwrc.json` with `"ignoreFields"` (e.g. `generated_at`) to your
+working directory, or pass `--ignore field1,field2` on the command line.
