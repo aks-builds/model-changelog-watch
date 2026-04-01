@@ -20,6 +20,10 @@ Usage:
   mcw --help
 `;
 
+function stampFromFilename(file) {
+  return path.basename(file).replace(/^snapshot-/, '').replace(/\.json$/, '');
+}
+
 export async function main(argv) {
   const { command, positional, flags } = parseArgs(argv);
   if (!command || command === '--help' || flags.help) {
@@ -61,7 +65,11 @@ export async function main(argv) {
     if (command === 'list') {
       const files = listSnapshots(positional[0]);
       for (const f of files) console.log(path.basename(f));
-      console.log(`${files.length} snapshot(s)`);
+      if (files.length) {
+        console.log(`${files.length} snapshot(s) spanning ${stampFromFilename(files[0])} -> ${stampFromFilename(files[files.length - 1])}`);
+      } else {
+        console.log('0 snapshot(s)');
+      }
       return EXIT_OK;
     }
     if (command === 'fetch') {
