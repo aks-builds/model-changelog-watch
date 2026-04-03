@@ -96,3 +96,8 @@ test('diff reports a friendly error for a missing snapshot file', () => {
   }
   assert.match(stderr, /file not found/);
 });
+
+test('list summary shows the snapshot date range', () => {
+  const out = execFileSync('node', [bin, 'list', snapshotsDir], { encoding: 'utf8' });
+  assert.match(out, /spanning 2025-08-01 -> 2025-09-01/);
+});
