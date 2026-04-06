@@ -8,12 +8,15 @@ import { loadConfig } from './config.js';
 
 const EXIT_OK = 0;
 const EXIT_ERROR = 1;
+const RED = '\x1b[31m';
+const GREEN = '\x1b[32m';
+const RESET = '\x1b[0m';
 
 const HELP = `mcw - model-changelog-watch
 
 Usage:
   mcw snapshot --specs <dir> [--out <dir>]
-  mcw diff <old.json> <new.json> [--summary-only] [--ignore field1,field2]
+  mcw diff <old.json> <new.json> [--summary-only] [--ignore field1,field2] [--color] [--no-color]
   mcw changelog <snapshotsDir> [--since <date>] [--until <date>] [--severity breaking|info] [--out <file>] [--append] [--ignore field1,field2]
   mcw list <snapshotsDir>
   mcw fetch --config <file> [--out <dir>]
@@ -22,6 +25,10 @@ Usage:
 
 function stampFromFilename(file) {
   return path.basename(file).replace(/^snapshot-/, '').replace(/\.json$/, '');
+}
+
+function colorize(text, color, enabled) {
+  return enabled ? `${color}${text}${RESET}` : text;
 }
 
 export async function main(argv) {
@@ -47,7 +54,11 @@ export async function main(argv) {
         console.log(JSON.stringify(summarize(changes), null, 2));
         return EXIT_OK;
       }
-      for (const c of changes) console.log(`[${c.severity}] ${c.type} ${c.model}${c.field ? ' ' + c.field : ''}`);
+      const useColor = flags.color ? true : (!flags['no-color'] && Boolean(process.stdout.isTTY));
+      for (const c of changes) {
+        const label = `[${c.severity}] ${c.type} ${c.model}${c.field ? ' ' + c.field : ''}`;
+        console.log(colorize(label, c.severity === 'breaking' ? RED : GREEN, useColor));
+      }
       if (!changes.length) console.log('No changes detected.');
       return EXIT_OK;
     }
