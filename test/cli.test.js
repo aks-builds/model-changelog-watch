@@ -101,3 +101,17 @@ test('list summary shows the snapshot date range', () => {
   const out = execFileSync('node', [bin, 'list', snapshotsDir], { encoding: 'utf8' });
   assert.match(out, /spanning 2025-08-01 -> 2025-09-01/);
 });
+
+test('diff --color forces ANSI colors even when stdout is not a TTY', () => {
+  const oldFile3 = path.join(__dirname, 'fixtures', 'snapshots', 'snapshot-2025-08-01.json');
+  const newFile3 = path.join(__dirname, 'fixtures', 'snapshots', 'snapshot-2025-09-01.json');
+  const out = execFileSync('node', [bin, 'diff', oldFile3, newFile3, '--color'], { encoding: 'utf8' });
+  assert.match(out, /\x1b\[/);
+});
+
+test('diff output has no ANSI codes by default when stdout is not a TTY', () => {
+  const oldFile3 = path.join(__dirname, 'fixtures', 'snapshots', 'snapshot-2025-08-01.json');
+  const newFile3 = path.join(__dirname, 'fixtures', 'snapshots', 'snapshot-2025-09-01.json');
+  const out = execFileSync('node', [bin, 'diff', oldFile3, newFile3], { encoding: 'utf8' });
+  assert.doesNotMatch(out, /\x1b\[/);
+});
