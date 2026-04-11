@@ -40,7 +40,10 @@ export function compareSnapshots(oldSnap, newSnap, opts = {}) {
           }
         }
       } else if (typeof ov === 'number' && typeof nv === 'number') {
-        if (ov !== nv) changes.push({ type: 'modified', model: key, field, from: ov, to: nv, delta: nv - ov, severity: nv < ov ? 'breaking' : 'info' });
+        const bothNaN = Number.isNaN(ov) && Number.isNaN(nv);
+        if (!bothNaN && ov !== nv) {
+          changes.push({ type: 'modified', model: key, field, from: ov, to: nv, delta: nv - ov, severity: nv < ov ? 'breaking' : 'info' });
+        }
       } else if (JSON.stringify(ov) !== JSON.stringify(nv)) {
         changes.push({ type: 'modified', model: key, field, from: ov, to: nv, severity: 'info' });
       }
