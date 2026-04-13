@@ -115,3 +115,10 @@ test('compareSnapshots ignores fields listed in ignoreFields', () => {
   const changes = compareSnapshots(oldSnap, newSnap, { ignoreFields: ['notes'] });
   assert.equal(changes.length, 0);
 });
+
+test('treats two NaN values as unchanged instead of flagging a false positive', () => {
+  const oldSnap = { models: { 'openai/gpt-4o': { context_length: NaN } } };
+  const newSnap = { models: { 'openai/gpt-4o': { context_length: NaN } } };
+  const changes = compareSnapshots(oldSnap, newSnap);
+  assert.equal(changes.length, 0);
+});
