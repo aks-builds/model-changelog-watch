@@ -13,3 +13,8 @@ test('boolean flags default to true when no value follows', () => {
   const { flags } = parseArgs(['diff', '--summary-only']);
   assert.equal(flags['summary-only'], true);
 });
+
+test('supports --flag=value syntax in addition to --flag value', () => {
+  const { flags } = parseArgs(['changelog', 'dir', '--since=2025-01-01']);
+  assert.equal(flags.since, '2025-01-01');
+});
