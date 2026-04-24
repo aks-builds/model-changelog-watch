@@ -16,7 +16,7 @@ const HELP = `mcw - model-changelog-watch
 
 Usage:
   mcw snapshot --specs <dir> [--out <dir>]
-  mcw diff <old.json> <new.json> [--summary-only] [--ignore field1,field2] [--color] [--no-color]
+  mcw diff <old.json> <new.json> [--summary-only] [--ignore field1,field2] [--color] [--no-color] [--check]
   mcw changelog <snapshotsDir> [--since <date>] [--until <date>] [--severity breaking|info] [--out <file>] [--append] [--ignore field1,field2]
   mcw list <snapshotsDir>
   mcw fetch --config <file> [--out <dir>]
@@ -60,6 +60,9 @@ export async function main(argv) {
         console.log(colorize(label, c.severity === 'breaking' ? RED : GREEN, useColor));
       }
       if (!changes.length) console.log('No changes detected.');
+      if (flags.check && changes.some((c) => c.severity === 'breaking')) {
+        return EXIT_ERROR;
+      }
       return EXIT_OK;
     }
     if (command === 'changelog') {
