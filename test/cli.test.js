@@ -115,3 +115,9 @@ test('diff output has no ANSI codes by default when stdout is not a TTY', () => 
   const out = execFileSync('node', [bin, 'diff', oldFile3, newFile3], { encoding: 'utf8' });
   assert.doesNotMatch(out, /\x1b\[/);
 });
+
+test('diff --check exits non-zero when breaking changes are present', () => {
+  const oldFile4 = path.join(__dirname, 'fixtures', 'snapshots', 'snapshot-2025-08-01.json');
+  const newFile4 = path.join(__dirname, 'fixtures', 'snapshots', 'snapshot-2025-09-01.json');
+  assert.throws(() => execFileSync('node', [bin, 'diff', oldFile4, newFile4, '--check'], { encoding: 'utf8' }));
+});
