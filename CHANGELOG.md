@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-04-29
+### Added
+- `mcw list` now reports the snapshot count and date range.
+- Colorized `mcw diff` output by severity, with `--color`/`--no-color` overrides.
+- `mcw diff --check`, exiting non-zero when breaking changes are present (useful in CI).
+- `args.js` supports `--flag=value` syntax.
+- `CODE_OF_CONDUCT.md`.
+### Fixed
+- Two `NaN` numeric values were flagged as a false-positive change.
+
 ## [0.9.0] - 2026-03-29
 ### Added
 - `.mcwrc.json` (`ignoreFields`) and a matching `--ignore` flag to silence noisy fields in diff/changelog output.
