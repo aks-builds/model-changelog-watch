@@ -77,3 +77,12 @@ during diffing:
 ```
 
 Or pass `--ignore field1,field2` on the command line for a one-off run.
+
+## CI usage
+
+```
+mcw diff old.json new.json --check
+```
+
+Exits non-zero when a breaking change is detected, so you can fail a build
+on silent capability drift.
