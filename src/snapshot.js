@@ -14,6 +14,9 @@ export function mergeSpecs(specsDir) {
     validateSpec(spec, file);
     for (const model of spec.models) {
       const key = `${spec.provider}/${model.id}`;
+      if (key in models) {
+        throw new Error(`Duplicate model id "${key}" found in ${file}`);
+      }
       const { id, ...rest } = model;
       models[key] = rest;
     }
