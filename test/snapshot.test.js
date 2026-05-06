@@ -57,3 +57,12 @@ test('mergeSpecs surfaces validation errors with the offending filename', () => 
   assert.throws(() => mergeSpecs(badDir), /broken\.json/);
   fs.rmSync(badDir, { recursive: true, force: true });
 });
+
+test('mergeSpecs throws on duplicate model ids across spec files', () => {
+  const dir = fixturePath('dup-specs');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'a.json'), JSON.stringify({ provider: 'openai', models: [{ id: 'gpt-4o' }] }));
+  fs.writeFileSync(path.join(dir, 'b.json'), JSON.stringify({ provider: 'openai', models: [{ id: 'gpt-4o' }] }));
+  assert.throws(() => mergeSpecs(dir), /Duplicate model id/);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
