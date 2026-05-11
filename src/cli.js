@@ -31,8 +31,14 @@ function colorize(text, color, enabled) {
   return enabled ? `${color}${text}${RESET}` : text;
 }
 
+const pkg = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+
 export async function main(argv) {
   const { command, positional, flags } = parseArgs(argv);
+  if (command === '--version' || flags.version) {
+    console.log(pkg.version);
+    return EXIT_OK;
+  }
   if (!command || command === '--help' || flags.help) {
     console.log(HELP);
     return EXIT_OK;
