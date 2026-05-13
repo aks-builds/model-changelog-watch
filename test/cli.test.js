@@ -121,3 +121,9 @@ test('diff --check exits non-zero when breaking changes are present', () => {
   const newFile4 = path.join(__dirname, 'fixtures', 'snapshots', 'snapshot-2025-09-01.json');
   assert.throws(() => execFileSync('node', [bin, 'diff', oldFile4, newFile4, '--check'], { encoding: 'utf8' }));
 });
+
+test('--version prints the package.json version', () => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
+  const out = execFileSync('node', [bin, '--version'], { encoding: 'utf8' });
+  assert.equal(out.trim(), pkg.version);
+});
