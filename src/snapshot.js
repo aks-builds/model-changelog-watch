@@ -9,14 +9,16 @@ export function mergeSpecs(specsDir) {
     throw new Error(`No spec files (*.json) found in ${specsDir}`);
   }
   const models = {};
+  const definedIn = {};
   for (const file of files) {
     const spec = JSON.parse(fs.readFileSync(path.join(specsDir, file), 'utf8'));
     validateSpec(spec, file);
     for (const model of spec.models) {
       const key = `${spec.provider}/${model.id}`;
       if (key in models) {
-        throw new Error(`Duplicate model id "${key}" found in ${file}`);
+        throw new Error(`Duplicate model id "${key}" found in both ${definedIn[key]} and ${file}`);
       }
+      definedIn[key] = file;
       const { id, ...rest } = model;
       models[key] = rest;
     }
