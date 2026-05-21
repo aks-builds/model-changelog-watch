@@ -64,5 +64,11 @@ test('mergeSpecs throws on duplicate model ids across spec files', () => {
   fs.writeFileSync(path.join(dir, 'a.json'), JSON.stringify({ provider: 'openai', models: [{ id: 'gpt-4o' }] }));
   fs.writeFileSync(path.join(dir, 'b.json'), JSON.stringify({ provider: 'openai', models: [{ id: 'gpt-4o' }] }));
   assert.throws(() => mergeSpecs(dir), /Duplicate model id/);
+  try {
+    mergeSpecs(dir);
+  } catch (err) {
+    assert.match(err.message, /a\.json/);
+    assert.match(err.message, /b\.json/);
+  }
   fs.rmSync(dir, { recursive: true, force: true });
 });
