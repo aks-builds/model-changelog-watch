@@ -26,3 +26,10 @@ Each provider spec is a JSON file:
   - `rate_limits` (object of numbers) - diffed per key (e.g. `rate_limits.rpm`).
 
 Any other field is diffed as an opaque value (deep-equal via JSON comparison).
+
+## A note on large spec sets
+
+`mergeSpecs` reads every `*.json` file in the `--specs` directory into
+memory once per run. For a few dozen provider files this is instant; there
+is no batching or streaming, since spec files are small and typically
+checked into version control alongside the rest of your project.
