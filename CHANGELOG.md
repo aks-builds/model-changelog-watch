@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-05-27
+### Added
+- `docs/SPEC_FORMAT.md` and `FAQ.md`.
+- `mcw --version`.
+- Full round-trip integration test covering specs -> snapshot -> diff -> changelog.
+### Fixed
+- `mergeSpecs` now rejects duplicate model ids across spec files instead of silently overwriting one, and names both files involved.
+
 ## [0.10.0] - 2026-04-29
 ### Added
 - `mcw list` now reports the snapshot count and date range.
