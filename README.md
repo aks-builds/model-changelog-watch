@@ -7,7 +7,7 @@ modalities, supported features, rate limits - separate from pricing.
 
 ## Problem
 
-Pricing trackers watch dollars. Almost nobody watches capabilities. Providers
+Pricing trackers watch dollars. Almost nobody watches model capabilities. Providers
 routinely change context windows, add or drop modalities, tweak supported
 features, and adjust rate limits without a formal deprecation notice. Teams
 usually find out when a request that worked yesterday breaks in production.
