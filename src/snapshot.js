@@ -4,7 +4,7 @@ import { todayStamp } from './dates.js';
 import { validateSpec } from './validate.js';
 
 export function mergeSpecs(specsDir) {
-  const files = fs.readdirSync(specsDir).filter((f) => f.endsWith('.json'));
+  const files = fs.readdirSync(specsDir).filter((f) => f.endsWith('.json')).sort();
   if (files.length === 0) {
     throw new Error(`No spec files (*.json) found in ${specsDir}`);
   }

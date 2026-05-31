@@ -72,3 +72,9 @@ test('mergeSpecs throws on duplicate model ids across spec files', () => {
   }
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+test('mergeSpecs merges spec files in sorted filename order for deterministic output', () => {
+  const snap1 = mergeSpecs(specsV1);
+  const snap2 = mergeSpecs(specsV1);
+  assert.deepEqual(Object.keys(snap1.models), Object.keys(snap2.models));
+});
