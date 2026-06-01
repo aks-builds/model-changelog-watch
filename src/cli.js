@@ -14,12 +14,15 @@ const RESET = '\x1b[0m';
 
 const HELP = `mcw - model-changelog-watch
 
+Track how LLM provider models silently change over time.
+
 Usage:
   mcw snapshot --specs <dir> [--out <dir>]
-  mcw diff <old.json> <new.json> [--summary-only] [--ignore field1,field2] [--color] [--no-color] [--check]
-  mcw changelog <snapshotsDir> [--since <date>] [--until <date>] [--severity breaking|info] [--out <file>] [--append] [--ignore field1,field2]
+  mcw diff <old.json> <new.json> [--summary-only] [--ignore f1,f2] [--color] [--no-color] [--check]
+  mcw changelog <snapshotsDir> [--since <date>] [--until <date>] [--severity breaking|info] [--out <file>] [--append] [--ignore f1,f2]
   mcw list <snapshotsDir>
   mcw fetch --config <file> [--out <dir>]
+  mcw --version
   mcw --help
 `;
 
