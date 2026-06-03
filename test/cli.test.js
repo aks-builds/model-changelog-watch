@@ -127,3 +127,10 @@ test('--version prints the package.json version', () => {
   const out = execFileSync('node', [bin, '--version'], { encoding: 'utf8' });
   assert.equal(out.trim(), pkg.version);
 });
+
+test('--help lists every available command', () => {
+  const out = execFileSync('node', [bin, '--help'], { encoding: 'utf8' });
+  for (const cmd of ['snapshot', 'diff', 'changelog', 'list', 'fetch', '--version']) {
+    assert.match(out, new RegExp(cmd.replace('-', '\\-')));
+  }
+});
