@@ -47,7 +47,7 @@ export async function main(argv) {
     return EXIT_OK;
   }
   const config = loadConfig();
-  const ignoreFields = flags.ignore ? flags.ignore.split(',') : config.ignoreFields;
+  const ignoreFields = typeof flags.ignore === 'string' ? flags.ignore.split(',') : config.ignoreFields;
   try {
     if (command === 'snapshot') {
       const snap = mergeSpecs(flags.specs);
