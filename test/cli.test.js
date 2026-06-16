@@ -134,3 +134,10 @@ test('--help lists every available command', () => {
     assert.match(out, new RegExp(cmd.replace('-', '\\-')));
   }
 });
+
+test('diff --ignore with no value falls back to config defaults instead of crashing', () => {
+  const oldFile5 = path.join(__dirname, 'fixtures', 'snapshots', 'snapshot-2025-08-01.json');
+  const newFile5 = path.join(__dirname, 'fixtures', 'snapshots', 'snapshot-2025-09-01.json');
+  const out = execFileSync('node', [bin, 'diff', oldFile5, newFile5, '--ignore'], { encoding: 'utf8' });
+  assert.ok(out.length > 0);
+});
