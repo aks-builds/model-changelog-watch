@@ -6,6 +6,7 @@
   "license": "MIT",
   "private": true,
   "engines": { "node": ">=18" },
+  "keywords": ["cli", "llm", "changelog", "monitoring", "ai-ops", "diffing"],
   "scripts": {
     "test": "node --test test/*.test.js",
     "test:watch": "node --test --watch test/*.test.js"
