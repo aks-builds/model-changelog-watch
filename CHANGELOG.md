@@ -4,6 +4,17 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-06-24
+First stable release. CLI flags and output shapes documented in the README
+are now considered stable; breaking CLI changes will bump the major version.
+
+### Highlights
+- `snapshot`, `diff`, `changelog`, `list`, and an optional `fetch` command.
+- Severity-classified, per-provider, per-field diffing (including decomposed `rate_limits` and set-aware `modalities`/`supported_features`).
+- `.mcwrc.json` / `--ignore` field filtering, `--since`/`--until` date filtering, `--severity` filtering.
+- `--check` for CI, colorized output, a markdown changelog with a table of contents and per-section summary table.
+- 60+ tests running entirely against local JSON fixtures - no network access required for the core test suite.
+
 ## [0.11.0] - 2026-05-27
 ### Added
 - `docs/SPEC_FORMAT.md` and `FAQ.md`.

@@ -1,6 +1,6 @@
 {
   "name": "model-changelog-watch",
-  "version": "0.11.0",
+  "version": "1.0.0",
   "description": "Diff LLM provider model specs over time and flag silent capability drift.",
   "type": "module",
   "license": "MIT",
