@@ -21,7 +21,7 @@ changed and where.
 
 ## Status
 
-Early development.
+Stable (1.0). CLI flags and output shapes documented here are considered stable.
 
 ## Usage
 
