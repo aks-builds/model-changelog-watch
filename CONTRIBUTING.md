@@ -13,3 +13,8 @@ npm test
 - Core diffing/changelog logic must stay network-free and operate only on local JSON fixtures.
 - Add or update fixtures under `test/fixtures/` when changing comparison behavior.
 - Keep CLI output stable; add flags rather than changing default output shape.
+
+## Stability
+
+As of 1.0.0, CLI flags and output shapes documented in the README are
+considered stable. Breaking CLI changes will bump the major version.
