@@ -50,6 +50,10 @@ export async function main(argv) {
   const ignoreFields = typeof flags.ignore === 'string' ? flags.ignore.split(',') : config.ignoreFields;
   try {
     if (command === 'snapshot') {
+      if (!flags.specs) {
+        console.error('mcw snapshot requires --specs <dir>.');
+        return EXIT_ERROR;
+      }
       const snap = mergeSpecs(flags.specs);
       const file = writeSnapshot(flags.out || 'snapshots', snap);
       console.log(`Wrote ${file}`);
