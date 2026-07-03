@@ -141,3 +141,13 @@ test('diff --ignore with no value falls back to config defaults instead of crash
   const out = execFileSync('node', [bin, 'diff', oldFile5, newFile5, '--ignore'], { encoding: 'utf8' });
   assert.ok(out.length > 0);
 });
+
+test('snapshot without --specs prints a friendly error instead of crashing', () => {
+  let stderr = '';
+  try {
+    execFileSync('node', [bin, 'snapshot'], { encoding: 'utf8' });
+  } catch (err) {
+    stderr = err.stderr.toString();
+  }
+  assert.match(stderr, /requires --specs/);
+});
