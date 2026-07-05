@@ -7,6 +7,9 @@
   "private": true,
   "engines": { "node": ">=18" },
   "keywords": ["cli", "llm", "changelog", "monitoring", "ai-ops", "diffing"],
+  "repository": { "type": "git", "url": "git+https://github.com/aks-builds/model-changelog-watch.git" },
+  "homepage": "https://github.com/aks-builds/model-changelog-watch#readme",
+  "bugs": { "url": "https://github.com/aks-builds/model-changelog-watch/issues" },
   "scripts": {
     "test": "node --test test/*.test.js",
     "test:watch": "node --test --watch test/*.test.js"
