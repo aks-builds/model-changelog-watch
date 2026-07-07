@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-07-07
+### Fixed
+- `mcw snapshot` without `--specs` crashed with a raw TypeError instead of a friendly error.
+### Changed
+- Added `repository`/`homepage`/`bugs` metadata to `package.json`.
+
 ## [1.0.0] - 2026-06-24
 First stable release. CLI flags and output shapes documented in the README
 are now considered stable; breaking CLI changes will bump the major version.
