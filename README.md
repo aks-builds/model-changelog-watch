@@ -86,3 +86,7 @@ mcw diff old.json new.json --check
 
 Exits non-zero when a breaking change is detected, so you can fail a build
 on silent capability drift.
+
+## Tags
+
+`cli` `llm` `changelog` `monitoring` `ai-ops` `diffing`
