@@ -27,7 +27,8 @@ Stable (1.0). CLI flags and output shapes documented here are considered stable.
 
 ```
 mcw snapshot --specs ./specs --out ./snapshots
-mcw diff ./snapshots/snapshot-2025-07-01.json ./snapshots/snapshot-2025-08-01.json
+mcw diff ./snapshots/snapshot-2025-07-01.json ./snapshots/snapshot-2025-08-01.json --check
+mcw changelog ./snapshots --severity breaking
 ```
 
 ## Changelog output
