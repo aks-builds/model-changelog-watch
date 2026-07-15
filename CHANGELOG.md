@@ -4,6 +4,9 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+- `table()` in `src/markdown.js` emitted a stray trailing blank line when given an empty rows array.
+
 ## [1.0.1] - 2026-07-07
 ### Fixed
 - `mcw snapshot` without `--specs` crashed with a raw TypeError instead of a friendly error.

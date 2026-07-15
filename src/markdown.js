@@ -9,6 +9,7 @@ export function bullet(text) {
 export function table(headers, rows) {
   const head = `| ${headers.join(' | ')} |`;
   const sep = `| ${headers.map(() => '---').join(' | ')} |`;
+  if (!rows.length) return [head, sep].join('\n');
   const body = rows.map((r) => `| ${r.join(' | ')} |`).join('\n');
   return [head, sep, body].join('\n');
 }
