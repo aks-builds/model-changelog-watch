@@ -15,3 +15,8 @@ test('table renders a markdown table with a header, separator, and rows', () => 
   const md = table(['A', 'B'], [[1, 2], [3, 4]]);
   assert.equal(md, '| A | B |\n| --- | --- |\n| 1 | 2 |\n| 3 | 4 |');
 });
+
+test('table renders only a header and separator when there are no rows', () => {
+  const md = table(['A', 'B'], []);
+  assert.equal(md, '| A | B |\n| --- | --- |');
+});
