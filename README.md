@@ -12,6 +12,10 @@ routinely change context windows, add or drop modalities, tweak supported
 features, and adjust rate limits without a formal deprecation notice. Teams
 usually find out when a request that worked yesterday breaks in production.
 
+## Demo
+
+![mcw changelog output in a terminal](docs/screenshot.png)
+
 ## Solution
 
 `model-changelog-watch` (`mcw`) snapshots structured JSON descriptions of
