@@ -5,8 +5,19 @@ Thanks for considering a contribution to model-changelog-watch.
 ## Development
 
 ```
+npm ci
 npm test
 ```
+
+## Regenerating the demo screenshot
+
+`docs/screenshot.png` is a real terminal capture of:
+
+```
+node bin/mcw.js changelog test/fixtures/snapshots
+```
+
+Recapture it if the sample output in `examples/sample-changelog.md` changes.
 
 ## Guidelines
 
