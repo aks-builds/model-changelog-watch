@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-07-17
+
 ### Fixed
 - `table()` in `src/markdown.js` emitted a stray trailing blank line when given an empty rows array.
 
