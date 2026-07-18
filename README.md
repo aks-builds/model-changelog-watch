@@ -1,22 +1,28 @@
-# model-changelog-watch
+<div align="center">
+
+# 🛰️ model-changelog-watch
+
+**Snapshot LLM provider model specs over time and catch silent capability drift before it breaks production.**
 
 [![CI](https://github.com/aks-builds/model-changelog-watch/actions/workflows/ci.yml/badge.svg)](https://github.com/aks-builds/model-changelog-watch/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/aks-builds/model-changelog-watch/actions/workflows/codeql.yml/badge.svg)](https://github.com/aks-builds/model-changelog-watch/actions/workflows/codeql.yml)
+[![GitHub release](https://img.shields.io/github/v/release/aks-builds/model-changelog-watch)](https://github.com/aks-builds/model-changelog-watch/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Track how LLM provider models silently change over time - context length,
-modalities, supported features, rate limits - separate from pricing.
+</div>
 
-## Problem
+![mcw snapshot and diff against this repo's own example specs](docs/screenshot.png)
 
-Pricing trackers watch dollars. Almost nobody watches model capabilities. Providers
-routinely change context windows, add or drop modalities, tweak supported
-features, and adjust rate limits without a formal deprecation notice. Teams
-usually find out when a request that worked yesterday breaks in production.
+*Real capture: `mcw snapshot` followed by `mcw diff --check` running against the
+provider specs checked into [`examples/specs/`](examples/specs/) in this repo.*
 
-## Demo
+## Why model-changelog-watch
 
-![mcw changelog output in a terminal](docs/screenshot.png)
-
-## Solution
+Pricing trackers watch dollars. Almost nobody watches model capabilities.
+Providers routinely change context windows, add or drop modalities, tweak
+supported features, and adjust rate limits without a formal deprecation
+notice. Teams usually find out when a request that worked yesterday breaks
+in production.
 
 `model-changelog-watch` (`mcw`) snapshots structured JSON descriptions of
 provider models that you maintain locally, stores dated snapshots, and diffs
@@ -91,6 +97,37 @@ mcw diff old.json new.json --check
 
 Exits non-zero when a breaking change is detected, so you can fail a build
 on silent capability drift.
+
+## Real test run
+
+Real, unedited `npm test` output captured against this repo's checked-in
+test suite - 73 tests, 0 failures:
+
+![npm test passing with 73 tests and 0 failures](docs/test-run.png)
+
+## Example data used in this README
+
+The hero screenshot above snapshots [`examples/specs/openai.json`](examples/specs/openai.json)
+(shown below unmodified) alongside `examples/specs/anthropic.json`, then diffs
+that baseline against a second snapshot taken after `rate_limits.rpm` was
+lowered from `500` to `300` and `json_mode` was dropped from
+`supported_features` - a stand-in for the kind of silent provider change this
+tool is built to catch.
+
+```json
+{
+  "provider": "openai",
+  "models": [
+    {
+      "id": "gpt-4o",
+      "context_length": 128000,
+      "modalities": ["text", "image"],
+      "supported_features": ["function_calling", "json_mode"],
+      "rate_limits": { "rpm": 500, "tpm": 150000 }
+    }
+  ]
+}
+```
 
 ## Tags
 
