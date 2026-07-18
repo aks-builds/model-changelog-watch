@@ -1,22 +1,28 @@
-# model-changelog-watch
+<div align="center">
+
+# 🛰️ model-changelog-watch
+
+**Snapshot LLM provider model specs over time and catch silent capability drift before it breaks production.**
 
 [![CI](https://github.com/aks-builds/model-changelog-watch/actions/workflows/ci.yml/badge.svg)](https://github.com/aks-builds/model-changelog-watch/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/aks-builds/model-changelog-watch/actions/workflows/codeql.yml/badge.svg)](https://github.com/aks-builds/model-changelog-watch/actions/workflows/codeql.yml)
+[![GitHub release](https://img.shields.io/github/v/release/aks-builds/model-changelog-watch)](https://github.com/aks-builds/model-changelog-watch/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Track how LLM provider models silently change over time - context length,
-modalities, supported features, rate limits - separate from pricing.
+</div>
 
-## Problem
+![mcw snapshot and diff against this repo's own example specs](docs/screenshot.png)
 
-Pricing trackers watch dollars. Almost nobody watches model capabilities. Providers
-routinely change context windows, add or drop modalities, tweak supported
-features, and adjust rate limits without a formal deprecation notice. Teams
-usually find out when a request that worked yesterday breaks in production.
+*Real capture: `mcw snapshot` followed by `mcw diff --check` running against the
+provider specs checked into [`examples/specs/`](examples/specs/) in this repo.*
 
-## Demo
+## Why model-changelog-watch
 
-![mcw changelog output in a terminal](docs/screenshot.png)
-
-## Solution
+Pricing trackers watch dollars. Almost nobody watches model capabilities.
+Providers routinely change context windows, add or drop modalities, tweak
+supported features, and adjust rate limits without a formal deprecation
+notice. Teams usually find out when a request that worked yesterday breaks
+in production.
 
 `model-changelog-watch` (`mcw`) snapshots structured JSON descriptions of
 provider models that you maintain locally, stores dated snapshots, and diffs
