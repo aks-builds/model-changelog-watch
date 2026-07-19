@@ -98,6 +98,37 @@ mcw diff old.json new.json --check
 Exits non-zero when a breaking change is detected, so you can fail a build
 on silent capability drift.
 
+## Real test run
+
+Real, unedited `npm test` output captured against this repo's checked-in
+test suite - 73 tests, 0 failures:
+
+![npm test passing with 73 tests and 0 failures](docs/test-run.png)
+
+## Example data used in this README
+
+The hero screenshot above snapshots [`examples/specs/openai.json`](examples/specs/openai.json)
+(shown below unmodified) alongside `examples/specs/anthropic.json`, then diffs
+that baseline against a second snapshot taken after `rate_limits.rpm` was
+lowered from `500` to `300` and `json_mode` was dropped from
+`supported_features` - a stand-in for the kind of silent provider change this
+tool is built to catch.
+
+```json
+{
+  "provider": "openai",
+  "models": [
+    {
+      "id": "gpt-4o",
+      "context_length": 128000,
+      "modalities": ["text", "image"],
+      "supported_features": ["function_calling", "json_mode"],
+      "rate_limits": { "rpm": 500, "tpm": 150000 }
+    }
+  ]
+}
+```
+
 ## Tags
 
 `cli` `llm` `changelog` `monitoring` `ai-ops` `diffing`
