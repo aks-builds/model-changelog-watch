@@ -11,6 +11,8 @@
 
 </div>
 
+<img src="docs/how-it-works.png" width="900" alt="How model-changelog-watch works: local provider spec files are merged into dated snapshots, then compared with mcw diff (a --check CI gate on breaking changes) or mcw changelog (a full markdown history) to flag silent capability drift." />
+
 ![mcw snapshot and diff against this repo's own example specs](docs/screenshot.png)
 
 *Real capture: `mcw snapshot` followed by `mcw diff --check` running against the
